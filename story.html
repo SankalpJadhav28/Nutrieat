@@ -280,7 +280,11 @@
         <div class="space-y-3 text-sm">
           <div class="flex justify-between border-b border-linen/10 pb-2">
             <span class="text-linen/75 font-semibold">Morning Fuel</span>
-            <span class="font-bold text-linen">7:00 AM – 11:00 AM</span>
+            <span class="font-bold text-linen">7:00 AM – 12:00 AM</span>
+          </div>
+          <div class="flex justify-between border-b border-linen/10 pb-2">
+            <span class="text-linen/75 font-semibold">Evening snacks</span>
+            <span class="font-bold text-linen">6:00 PM – 10:00 PM</span>
           </div>
           <div class="flex justify-between border-b border-linen/10 pb-2">
             <span class="text-linen/75 font-semibold">Days</span>
@@ -356,15 +360,20 @@
       const nowIST = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
       const totalMins = nowIST.getHours() * 60 + nowIST.getMinutes();
       const isMorningOpen = totalMins >= 420 && totalMins < 660;
+      
+      const isEveningOpen = totalMins >= 1050 && totalMins < 1290;
 
       if (isMorningOpen) {
         text.textContent = 'Open Now • Serving Morning Shift till 11:00 AM';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-green-400 animate-pulse';
+      } else if (isEveningOpen) {
+        text.textContent = 'Open Now • Serving Evening Shift till 10:00 PM';
         dot.className = 'w-2.5 h-2.5 rounded-full bg-green-400 animate-pulse';
       } else if (totalMins < 420) {
         text.textContent = 'Prepping Fresh Oats • Opens at 7:00 AM';
         dot.className = 'w-2.5 h-2.5 rounded-full bg-kraft';
       } else {
-        text.textContent = 'Wrapped for Today • Back Fresh at 7:00 AM';
+        text.textContent = 'Morning Shift ended • Will be back at 6:00 PM ';
         dot.className = 'w-2.5 h-2.5 rounded-full bg-kraft';
       }
     }
