@@ -463,36 +463,33 @@
     gsap.to(".floating-badge", { y: -7, duration: 2.3, repeat: -1, yoyo: true, ease: "sine.inOut", stagger: 0.4 });
     gsap.from(".promo-card", { scrollTrigger: { trigger: "#free-meal", start: "top 82%" }, scale: 0.95, y: 25, opacity: 0, duration: 0.65, ease: "back.out(1.4)" });
     // Live Stall Open/Closed Status (Locked to IST / Mumbai Time)
+       // 4. Live Stall Status (Morning: 7:00 AM – 11:00 AM | Evening: 6:00 PM – 10:00 PM IST)
     function updateStallStatus() {
-      const badge = document.getElementById('stall-status-badge');
       const dot = document.getElementById('stall-status-dot');
       const text = document.getElementById('stall-status-text');
-      if (!badge || !dot || !text) return;
+      if (!dot || !text) return;
 
-      // Get current Mumbai (IST) hour and minute
       const nowIST = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
       const totalMins = nowIST.getHours() * 60 + nowIST.getMinutes();
 
-      // Shift 1: 7:00 AM (420) to 11:00 AM (660)
-      // Shift 2: 5:30 PM (1050) to 9:30 PM (1290)
-      const isMorningOpen = totalMins >= 420 && totalMins < 660;
-      const isEveningOpen = totalMins >= 1050 && totalMins < 1290;
+      const isMorningOpen = totalMins >= 420 && totalMins < 660;   // 7:00 AM – 11:00 AM
+      const isEveningOpen = totalMins >= 1080 && totalMins < 1320; // 6:00 PM – 10:00 PM
 
       if (isMorningOpen) {
-        text.textContent = 'Open Now • Serving Morning Shift till 12:00 AM';
+        text.textContent = 'Open Now • Morning Shift till 11:00 AM';
         dot.className = 'w-2.5 h-2.5 rounded-full bg-green-400 animate-pulse';
       } else if (isEveningOpen) {
-        text.textContent = 'Open Now • Serving Evening Shift till 10:00 PM';
+        text.textContent = 'Open Now • Evening Shift till 10:00 PM';
         dot.className = 'w-2.5 h-2.5 rounded-full bg-green-400 animate-pulse';
-      } else if (totalMins < 480) {
+      } else if (totalMins < 420) {
         text.textContent = 'Prepping Fresh Oats • Opens at 7:00 AM';
         dot.className = 'w-2.5 h-2.5 rounded-full bg-kraft';
-      } else if (totalMins >= 660 && totalMins < 1050) {
-        text.textContent = 'Morning Shift ended • Will be back at 6:00 PM ';
+      } else if (totalMins < 1080) {
+        text.textContent = 'Morning Shift Ended • Back at 6:00 PM';
         dot.className = 'w-2.5 h-2.5 rounded-full bg-kraft';
       } else {
-        text.textContent = 'Closed for Tonight • Back Fresh at 7:00 AM';
-        dot.className = 'w-2.5 h-2.5 rounded-full bg-red-400';
+        text.textContent = 'Closed for Tonight • Opens at 7:00 AM';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-kraft';
       }
     }
 

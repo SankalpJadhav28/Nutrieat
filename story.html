@@ -71,6 +71,8 @@
       <nav class="hidden md:flex items-center gap-8 text-sm font-bold text-cocoa/85">
         <a href="index.html" class="hover:text-leaf transition-colors">Home</a>
         <a href="menu.html" class="hover:text-leaf transition-colors">Menu & Order</a>
+        <a href="plans.html" class="hover:text-leaf transition-colors">Combos & Plans</a>
+
         <a href="story.html" class="text-leaf underline decoration-2 underline-offset-4">Our Journey</a>
       </nav>
 
@@ -84,6 +86,8 @@
       <a href="index.html" class="hover:text-leaf px-2 py-0.5">Home</a>
       <span class="text-cocoa/25">•</span>
       <a href="menu.html" class="hover:text-leaf px-2 py-0.5">Menu & Order</a>
+      <span class="text-cocoa/25">•</span>
+      <a href="plans.html" class="hover:text-leaf transition-colors">Combos & Plans</a>
       <span class="text-cocoa/25">•</span>
       <a href="story.html" class="text-leaf px-2 py-0.5">Our Journey</a>
       
@@ -212,8 +216,7 @@
             </div>
           </div>
         </div>
-
-        <!-- CHAPTER 04 -->
+        <!-- CHAPTER 04: Powering Up (Local Store Collab) -->
         <div class="journey-step relative grid md:grid-cols-2 gap-8 md:gap-14 items-center pl-14 md:pl-0">
           <div class="absolute left-5 md:left-1/2 top-6 md:top-1/2 -translate-x-1/2 md:-translate-y-1/2 w-10 h-10 rounded-full bg-leaf text-linen font-display font-bold text-sm flex items-center justify-center border-4 border-linen shadow-md z-10">
             04
@@ -221,18 +224,41 @@
 
           <!-- Left Visual Card -->
           <div class="order-2 md:order-1 md:pr-8">
-            <div class="bg-sage/45 border-2 border-leaf/25 rounded-3xl p-6 shadow-sm -rotate-1 space-y-2">
-              <div class="font-display font-bold text-lg text-leaf">Evolving With You</div>
+            <div class="bg-linen border-2 border-leaf/35 rounded-3xl p-6 shadow-sm -rotate-1 space-y-2">
+              <div class="inline-block bg-sage/60 text-leaf text-[10px] font-bold uppercase tracking-widest px-3 py-0.5 rounded-full">
+                ⚡ Powering Up
+              </div>
+              <div class="font-display font-bold text-xl text-cocoa">Blender Unlocked</div>
               <p class="text-xs font-semibold text-cocoa/85 leading-relaxed">
-                When regulars asked for a non-chocolate bowl and post-workout shakes, we added <strong>Classic Honey & Nut Oats</strong> and <strong>Whey Protein Smoothies</strong> straight to the lineup.
+                Getting electricity access meant we could finally blend fresh, chilled shakes and smoothies right at the counter—expanding our menu to 10 items.
               </p>
             </div>
           </div>
 
           <!-- Right Text -->
           <div class="order-1 md:order-2 md:pl-8 space-y-3">
+            <span class="inline-block bg-sage/60 border border-leaf/20 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full text-espresso">
+              Chapter 04 • Menu Expansion
+            </span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-cocoa">
+              From Oats to Shakes & Smoothies
+            </h2>
+            <p class="text-cocoa/85 font-semibold text-sm sm:text-base leading-relaxed">
+              We collaborated with a local store and finally got permission to use electricity there—unlocking the blender and letting us expand our menu beyond oats bowls into fresh shakes and smoothies.
+            </p>
+          </div>
+        </div>
+
+        <!-- CHAPTER 05: What's Next -->
+        <div class="journey-step relative grid md:grid-cols-2 gap-8 md:gap-14 items-center pl-14 md:pl-0">
+          <div class="absolute left-5 md:left-1/2 top-6 md:top-1/2 -translate-x-1/2 md:-translate-y-1/2 w-10 h-10 rounded-full bg-leaf text-linen font-display font-bold text-sm flex items-center justify-center border-4 border-linen shadow-md z-10">
+            05
+          </div>
+
+          <!-- Left Text -->
+          <div class="md:text-right md:pr-8 space-y-3">
             <span class="inline-block bg-parchment border border-cocoa/15 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full text-cocoa">
-              Chapter 04 • What's Next
+              Chapter 05 • What's Next
             </span>
             <h2 class="font-display font-bold text-2xl sm:text-3xl text-cocoa">
               Making Everyday Health A Habit
@@ -241,7 +267,19 @@
               We're just getting started. From stall fitness challenges to new high-protein drops, our goal is simple: make Nutrieat Mumbai's favorite morning ritual.
             </p>
           </div>
+
+          <!-- Right Visual Card -->
+          <div class="md:pl-8">
+            <div class="bg-sage/45 border-2 border-leaf/25 rounded-3xl p-6 shadow-sm rotate-1 space-y-2">
+              <div class="font-display font-bold text-lg text-leaf">Evolving With You</div>
+              <p class="text-xs font-semibold text-cocoa/85 leading-relaxed">
+                Whether you're picking up after a morning run, ordering for the evening shift, or getting it delivered around Tilak Nagar—we're keeping clean protein fuel simple and honest.
+              </p>
+            </div>
+          </div>
         </div>
+
+
 
       </div>
     </section>
@@ -352,6 +390,7 @@
     });
 
     // 4. Live Stall Status (Morning Shift: 7:00 AM – 11:00 AM IST)
+       // 4. Live Stall Status (Morning: 7:00 AM – 11:00 AM | Evening: 6:00 PM – 10:00 PM IST)
     function updateStallStatus() {
       const dot = document.getElementById('stall-status-dot');
       const text = document.getElementById('stall-status-text');
@@ -359,21 +398,24 @@
 
       const nowIST = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
       const totalMins = nowIST.getHours() * 60 + nowIST.getMinutes();
-      const isMorningOpen = totalMins >= 420 && totalMins < 660;
-      
-      const isEveningOpen = totalMins >= 1050 && totalMins < 1290;
+
+      const isMorningOpen = totalMins >= 420 && totalMins < 660;   // 7:00 AM – 11:00 AM
+      const isEveningOpen = totalMins >= 1080 && totalMins < 1320; // 6:00 PM – 10:00 PM
 
       if (isMorningOpen) {
-        text.textContent = 'Open Now • Serving Morning Shift till 11:00 AM';
+        text.textContent = 'Open Now • Morning Shift till 11:00 AM';
         dot.className = 'w-2.5 h-2.5 rounded-full bg-green-400 animate-pulse';
       } else if (isEveningOpen) {
-        text.textContent = 'Open Now • Serving Evening Shift till 10:00 PM';
+        text.textContent = 'Open Now • Evening Shift till 10:00 PM';
         dot.className = 'w-2.5 h-2.5 rounded-full bg-green-400 animate-pulse';
       } else if (totalMins < 420) {
         text.textContent = 'Prepping Fresh Oats • Opens at 7:00 AM';
         dot.className = 'w-2.5 h-2.5 rounded-full bg-kraft';
+      } else if (totalMins < 1080) {
+        text.textContent = 'Morning Shift Ended • Back at 6:00 PM';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-kraft';
       } else {
-        text.textContent = 'Morning Shift ended • Will be back at 6:00 PM ';
+        text.textContent = 'Closed for Tonight • Opens at 7:00 AM';
         dot.className = 'w-2.5 h-2.5 rounded-full bg-kraft';
       }
     }

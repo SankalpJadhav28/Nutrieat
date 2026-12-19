@@ -72,6 +72,8 @@
       <nav class="hidden md:flex items-center gap-8 text-sm font-bold text-cocoa/85">
         <a href="index.html" class="hover:text-leaf transition-colors">Home</a>
         <a href="menu.html" class="text-leaf underline decoration-2 underline-offset-4">Menu & Order</a>
+        <a href="plans.html" class="hover:text-leaf transition-colors">Combos & Plans</a>
+
         <a href="story.html" class="hover:text-leaf transition-colors">Our Journey</a>
       </nav>
 
@@ -86,6 +88,8 @@
       <a href="index.html" class="hover:text-leaf px-2 py-0.5">Home</a>
       <span class="text-cocoa/25">•</span>
       <a href="menu.html" class="text-leaf px-2 py-0.5">Menu & Order</a>
+      <span class="text-cocoa/25">•</span>
+      <a href="plans.html" class="hover:text-leaf transition-colors">Combos & Plans</a>
       <span class="text-cocoa/25">•</span>
       <a href="story.html" class="hover:text-leaf px-2 py-0.5">Our Journey</a>
     </nav>
@@ -340,19 +344,19 @@
     // Swap each `image` path below with your own image filename inside `assets/`
     // UPDATED MENU DATA (Wired to your exact asset filenames in assets/)
     const MENU_ITEMS = [
-      // --- OATS & BREAKFAST ---
+      // --- OATS (3) ---
       {
         id: 'basic-oats-bowl',
         category: 'oats',
         name: 'NUTRIEAT BASIC OATS BOWL',
         price: 80,
-        kcal: 450,
+        kcal: 363,
         protein: 13,
-        carbs: 65,
-        fats: 16,
-        tag: 'Oats & Breakfast',
-        shortDesc: 'Wholesome, filling morning oats loaded with healthy carbs, natural fats, and 13g protein.',
-        fullDesc: 'Our classic everyday breakfast bowl—slow-soaked rolled oats topped with fresh banana slices, crunchy almonds, pumpkin seeds, and creamy peanut butter for sustained morning energy.',
+        carbs: 53,
+        fats: 11,
+        tag: 'Oats',
+        shortDesc: 'Wholesome, filling morning oats loaded with clean carbs and 13g protein.',
+        fullDesc: 'Our classic everyday breakfast bowl—slow-soaked rolled oats topped with fresh banana slices, crunchy almonds, seeds, and creamy peanut butter.',
         ingredients: ['Rolled Oats', 'Milk', 'Fresh Banana', 'Peanut Butter', 'Almonds & Seeds'],
         image: 'assets/basic_oats.png',
         fallback: 'assets/basic_oats.png'
@@ -362,31 +366,47 @@
         category: 'oats',
         name: 'NUTRIEAT CLASSIC PROTEIN BOWL',
         price: 100,
-        kcal: 400,
+        kcal: 449,
         protein: 21,
-        carbs: 48,
-        fats: 10,
+        carbs: 62,
+        fats: 13,
         tag: 'Bestseller',
-        shortDesc: 'Leaner, higher-protein oats bowl with 21g protein, ruby pomegranate, nuts, and banana.',
-        fullDesc: 'Engineered for high protein with fewer calories—packed with protein-boosted oats, fresh pomegranate pearls, banana coins, almonds, cashews, and a dark chocolate drizzle.',
+        shortDesc: 'Higher-protein oats bowl with 21g protein, ruby pomegranate, nuts, and banana.',
+        fullDesc: 'Packed with protein-boosted oats, fresh pomegranate pearls, banana coins, almonds, cashews, and a dark chocolate drizzle for balanced morning energy.',
         ingredients: ['High-Protein Oats', 'Fresh Banana', 'Pomegranate Pearls', 'Roasted Nuts & Seeds', 'Peanut Butter', 'Dark Choco Drizzle'],
         image: 'assets/high_protein.png',
         fallback: 'assets/high_protein.png'
       },
+      {
+        id: 'whey-protein-oats-bowl',
+        category: 'oats',
+        name: 'WHEY PROTEIN OATS BOWL',
+        price: 150,
+        kcal: 619,
+        protein: 35,
+        carbs: 76,
+        fats: 19,
+        tag: '35g Protein Beast',
+        shortDesc: 'Our heaviest oats bowl—protein oats loaded with whey, banana, and peanut butter.',
+        fullDesc: 'Built for serious post-workout recovery and bulking. Creamed protein oats blended with whey protein, topped with fresh banana slices, dark choco chips, and a generous peanut butter swirl.',
+        ingredients: ['Protein Oats', 'Whey Protein', 'Peanut Butter', 'Fresh Banana', 'Dark Choco Chips'],
+        image: 'assets/whey-oats.png',
+        fallback: 'assets/high_protein.png'
+      },
 
-      // --- SANDWICHES ---
+      // --- SANDWICHES (2) ---
       {
         id: 'banana-pb-sandwich',
         category: 'sandwiches',
         name: 'BANANA PEANUT BUTTER SANDWICH',
         price: 70,
-        kcal: 330,
-        protein: 9,
+        kcal: 398,
+        protein: 11,
         carbs: 48,
-        fats: 12,
+        fats: 18,
         tag: 'Sandwiches',
-        shortDesc: 'Toasted multigrain sandwich layered with creamy roasted peanut butter and fresh bananas.',
-        fullDesc: 'Golden-toasted bread generously spread with creamy peanut butter and stacked with fresh banana slices—a quick, energy-dense pre- or post-workout bite.',
+        shortDesc: 'Toasted sandwich layered with creamy peanut butter, banana slices, and 11g protein.',
+        fullDesc: 'Golden-toasted bread generously spread with creamy roasted peanut butter and stacked with fresh banana slices—a quick pre- or post-workout bite.',
         ingredients: ['Toasted Bread', 'Creamy Peanut Butter', 'Sliced Ripe Banana'],
         image: 'assets/peanut_butter.png',
         fallback: 'assets/peanut_butter.png'
@@ -395,86 +415,102 @@
         id: 'rice-cake-sandwich',
         category: 'sandwiches',
         name: 'RICE CAKE SANDWICH',
-        price: 50,
-        kcal: 200,
-        protein: 5,
+        price: 70,
+        kcal: 224,
+        protein: 9,
         carbs: 29,
         fats: 8,
         tag: 'Light & Crunchy',
-        shortDesc: 'Crisp, light, 200 kcal crunchy rice cake sandwich—ideal for a clean, low-calorie snack.',
-        fullDesc: 'Light on calories, big on crunch. Crispy whole-grain rice cakes layered with creamy peanut butter and fresh banana slices for an easy ₹50 fuel boost.',
+        shortDesc: 'Crisp, light 224 kcal rice cake sandwich with 9g protein for a clean snack.',
+        fullDesc: 'Light on calories, big on crunch. Crispy whole-grain rice cakes layered with creamy peanut butter and fresh banana slices for a clean fuel boost.',
         ingredients: ['Crunchy Whole-Grain Rice Cakes', 'Creamy Peanut Butter', 'Banana Slices'],
         image: 'assets/ricecake.jpeg',
         fallback: 'assets/peanut_butter.png'
       },
 
-      // --- SHAKES & WHEY ---
+      // --- SMOOTHIES & SHAKES (5) ---
       {
-        id: 'basic-shake',
+        id: 'high-protein-smoothie',
         category: 'shakes',
-        name: 'NUTRIEAT BASIC SHAKE',
-        price: 120,
-        kcal: 300,
-        protein: 16,
-        carbs: 44,
-        fats: 12,
-        tag: 'Shakes',
-        shortDesc: 'Smooth, creamy natural protein shake delivering 16g protein and clean morning energy.',
-        fullDesc: 'Blended fresh to order with chilled milk, ripe banana, oats, and roasted peanut butter—giving you 16g of natural protein without artificial syrups.',
-        ingredients: ['Chilled Milk', 'Ripe Banana', 'Roasted Peanut Butter', 'Rolled Oats'],
-        image: 'assets/basicoatsshake.jpeg',
-        fallback: 'assets/high_protein.png'
-      },
-      {
-        id: 'high-protein-shake',
-        category: 'shakes',
-        name: 'NUTRIEAT HIGH PROTEIN SHAKE',
+        name: 'NUTRIEAT HIGH PROTEIN SMOOTHIE',
         price: 150,
-        kcal: 450,
-        protein: 37,
-        carbs: 47,
-        fats: 14,
-        tag: '37g Protein Beast',
-        shortDesc: 'Massive 37g protein recovery shake blended with whey, milk, banana, oats, and peanut butter.',
-        fullDesc: 'Our heaviest hitter for muscle recovery and bulking—combining a full whey scoop with milk, banana, oats, and peanut butter for 37g of complete protein.',
-        ingredients: ['Whey Protein Scoop', 'Chilled Milk', 'Ripe Banana', 'Rolled Oats', 'Roasted Peanut Butter'],
+        kcal: 621,
+        protein: 36,
+        carbs: 72,
+        fats: 21,
+        tag: '36g Protein Beast',
+        shortDesc: 'Massive 36g protein recovery smoothie blended with whey, milk, oats, and peanut butter.',
+        fullDesc: 'Our heaviest liquid meal for muscle recovery and bulking—combining whey protein with chilled milk, ripe banana, rolled oats, and peanut butter.',
+        ingredients: ['Whey Protein', 'Chilled Milk', 'Ripe Banana', 'Rolled Oats', 'Peanut Butter'],
         image: 'assets/highproteinshake.jpeg',
         fallback: 'assets/high_protein.png'
       },
       {
-        id: 'creamy-whey',
+        id: 'chocolate-oats-smoothie',
         category: 'shakes',
-        name: 'NUTRIEAT CREAMY WHEY',
-        price: 100,
-        kcal: 240,
-        protein: 30,
-        carbs: 12,
-        fats: 6,
+        name: 'NUTRIEAT CHOCOLATE OATS SMOOTHIE',
+        price: 120,
+        kcal: 498,
+        protein: 23,
+        carbs: 70,
+        fats: 14,
+        tag: 'New Flavor',
+        shortDesc: 'Rich, creamy chocolate oats smoothie packing 23g protein and clean morning carbs.',
+        fullDesc: 'Smooth blended rolled oats, chilled milk, dark cocoa, ripe banana, and peanut butter for a dessert-like 498 kcal shake that fuels your morning.',
+        ingredients: ['Rolled Oats', 'Dark Cocoa', 'Chilled Milk', 'Ripe Banana', 'Peanut Butter'],
+        image: 'assets/chocolate_oats_smoothie.png',
+        fallback: 'assets/highproteinshake.jpeg'
+      },
+      {
+        id: 'oats-smoothie',
+        category: 'shakes',
+        name: 'NUTRIEAT OATS SMOOTHIE',
+        price: 110,
+        kcal: 470,
+        protein: 20,
+        carbs: 66,
+        fats: 14,
+        tag: 'Smoothies & Shakes',
+        shortDesc: 'Smooth, natural whole-food oats smoothie delivering 20g protein and sustained energy.',
+        fullDesc: 'Blended fresh to order with chilled milk, ripe banana, rolled oats, and roasted peanut butter—no artificial syrups, just clean fuel.',
+        ingredients: ['Chilled Milk', 'Ripe Banana', 'Rolled Oats', 'Roasted Peanut Butter'],
+        image: 'assets/basicoatsshake.jpeg',
+        fallback: 'assets/high_protein.png'
+      },
+      {
+        id: 'creamy-whey-shake',
+        category: 'shakes',
+        name: 'NUTRIEAT CREAMY WHEY PROTEIN SHAKE',
+        price: 110,
+        kcal: 234.3,
+        protein: 24.6,
+        carbs: 16,
+        fats: 8,
         tag: 'Smooth & Rich',
-        shortDesc: '1 full scoop of whey blended ice-cold with creamy milk for a smooth 30g protein hit.',
-        fullDesc: 'No fillers, no extra carbs—just 1 full scoop of quality whey protein shaken cold with fresh milk for a rich, creamy 30g post-workout recovery drink.',
-        ingredients: ['1 Scoop Whey Protein', 'Chilled Milk'],
+        shortDesc: 'Whey protein blended ice-cold with creamy milk for a smooth 24.6g protein hit.',
+        fullDesc: 'No fillers—just quality whey protein blended cold with fresh milk for a rich, creamy post-workout recovery shake.',
+        ingredients: ['Whey Protein', 'Chilled Milk'],
         image: 'assets/whey+milk.png',
         fallback: 'assets/high_protein.png'
       },
       {
-        id: 'hydro-whey',
+        id: 'hydro-whey-shake',
         category: 'shakes',
-        name: 'NUTRIEAT HYDRO WHEY',
-        price: 80,
-        kcal: 120,
-        protein: 24,
+        name: 'HYDRO WHEY PROTEIN SHAKE',
+        price: 90,
+        kcal: 76,
+        protein: 15.3,
         carbs: 3,
-        fats: 1,
+        fats: 2,
         tag: 'Lean & Fast',
-        shortDesc: 'Crisp, ultra-lean 120 kcal post-workout shake—1 full scoop of whey shaken ice-cold with water.',
-        fullDesc: 'Maximum protein with minimal calories. 1 full scoop of whey protein shaken ice-cold with purified water for fast post-session absorption at ₹80.',
-        ingredients: ['1 Scoop Whey Protein', 'Chilled Purified Water'],
+        shortDesc: 'Ultra-lean 76 kcal post-workout shake—whey shaken ice-cold with purified water.',
+        fullDesc: 'Maximum lean protein with minimal calories (approx. 2–3g carbs, 1–2g fat). Shaken ice-cold with purified water for fast post-session absorption.',
+        ingredients: ['Whey Protein', 'Chilled Purified Water'],
         image: 'assets/whey+water.png',
         fallback: 'assets/high_protein.png'
       }
     ];
-    const ADDONS = [
+   const ADDONS = [
       { id: 'whey', name: '+1 Scoop Whey', price: 40, kcal: 120, protein: 24, carbs: 3, fats: 1 },
       { id: 'pb', name: 'Extra Peanut Butter', price: 15, kcal: 95, protein: 4, carbs: 3, fats: 8 },
       { id: 'nuts', name: 'Almonds & Cashews', price: 20, kcal: 85, protein: 3, carbs: 4, fats: 7 },
@@ -548,6 +584,12 @@
         { y: 18, opacity: 0 },
         { y: 0, opacity: 1, duration: 0.4, stagger: 0.05, ease: "power3.out", clearProps: "all" }
       );
+    }
+    // Auto-open the cart drawer when arriving from plans.html Bag button
+    if (new URLSearchParams(window.location.search).get('openCart') === '1') {
+      openCart();
+      // Clean the URL so refreshing the page won't force the bag open again
+      window.history.replaceState({}, document.title, window.location.pathname);
     }
 
     // 2. ELABORATED ITEM MODAL LOGIC

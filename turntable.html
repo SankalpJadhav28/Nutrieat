@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nutrieat — Interactive Cafe Table Menu</title>
+  <link rel="icon" href="assets/logo1.png" type="image/png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Patrick+Hand&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            linen: '#F5F1E8',
+            parchment: '#EDE5D5',
+            kraft: '#D5BFA3',
+            sand: '#E4D5BE',
+            sage: '#C8D6BA',
+            leaf: '#3A6118',
+            cocoa: '#4D3520',
+            espresso: '#241B12',
+            promoRed: '#C8281E',
+            woodDark: '#3E2414',
+            woodMid: '#5C3720',
+            woodLight: '#7A4B2C',
+            brass: '#B89758'
+          },
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Quicksand', 'sans-serif'],
+            script: ['Patrick Hand', 'cursive'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F5F1E8;
+      color: #4D3520;
+      overflow-x: hidden;
+    }
+
+    /* Original Pastel Linen Paper Texture */
+    .linen-texture {
+      background-image: radial-gradient(rgba(77, 53, 32, 0.045) 1px, transparent 0),
+                        radial-gradient(rgba(58, 97, 24, 0.03) 1px, #F5F1E8 0);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+
+    /* Rich Wooden Cafe Tabletop Texture (Matching Your Mockup) */
+    .wooden-cafe-table {
+      background:
+        /* Warm overhead spotlight */
+        radial-gradient(ellipse at 50% 18%, rgba(255, 224, 185, 0.24) 0%, rgba(0, 0, 0, 0) 58%),
+        /* Subtle wood plank & grain striations */
+        repeating-linear-gradient(
+          90deg,
+          rgba(28, 14, 6, 0.16) 0px,
+          rgba(28, 14, 6, 0.16) 2px,
+          transparent 2px,
+          transparent 96px
+        ),
+        repeating-radial-gradient(
+          circle at 50% 50%,
+          rgba(255, 210, 165, 0.03) 0px,
+          rgba(255, 210, 165, 0.03) 3px,
+          rgba(26, 12, 5, 0.05) 3px,
+          rgba(26, 12, 5, 0.05) 9px
+        ),
+        /* Deep mahogany/walnut base gradient */
+        radial-gradient(circle at 50% 35%, #7A4B2C 0%, #5C3720 48%, #3B2010 88%, #29150A 100%);
+      box-shadow:
+        0 -18px 45px rgba(36, 27, 18, 0.22),
+        inset 0 6px 14px rgba(255, 222, 179, 0.28),
+        inset 0 0 0 12px #4A2B18,
+        inset 0 0 0 14px rgba(184, 151, 88, 0.35);
+    }
+
+    /* Brass Rivets Around the Wooden Table Rim */
+    .brass-rivet {
+      width: 11px;
+      height: 11px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 35%, #F3DFA8 0%, #B89758 60%, #6E5424 100%);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Wooden Arrow Buttons Flanking the Table */
+    .wood-arrow-btn {
+      background: linear-gradient(180deg, #6E4327 0%, #4A2B18 100%);
+      border: 2px solid #B89758;
+      box-shadow:
+        0 10px 20px rgba(36, 27, 18, 0.28),
+        inset 0 1px 2px rgba(255, 232, 195, 0.35);
+      transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1), filter 0.2s ease;
+    }
+    .wood-arrow-btn:hover {
+      filter: brightness(1.1);
+      transform: translateY(-50%) scale(1.07);
+    }
+    .wood-arrow-btn:active {
+      transform: translateY(-50%) scale(0.95);
+    }
+
+    /* Dish Slot & Realistic Table Contact Shadow (NO circular border or outline!) */
+    .dish-slot {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform-origin: center center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .dish-cutout {
+      /* Realistic drop shadow directly onto the woodgrain surface */
+      filter: drop-shadow(0 18px 16px rgba(18, 8, 3, 0.65)) drop-shadow(0 4px 6px rgba(18, 8, 3, 0.45));
+      transition: filter 0.35s ease;
+    }
+
+    .dish-slot.is-active .dish-cutout {
+      filter: drop-shadow(0 24px 22px rgba(15, 7, 2, 0.78)) drop-shadow(0 0 18px rgba(255, 232, 190, 0.22));
+    }
+
+    /* Sculpted Macro Shield Pill (Matching Center Card in Mockup) */
+    .macro-shield {
+      background: linear-gradient(180deg, #5C4028 0%, #422C1A 100%);
+      border: 1.5px solid #B89758;
+      box-shadow: 0 3px 8px rgba(36, 27, 18, 0.16);
+    }
+  </style>
+</head>
+<body class="font-sans linen-texture antialiased selection:bg-sage selection:text-espresso min-h-screen flex flex-col justify-between">
+
+  <!-- ORIGINAL SHARED NAVBAR -->
+  <header class="fixed top-0 left-0 right-0 z-40 px-3 sm:px-6 py-3 sm:py-4">
+    <div class="max-w-6xl mx-auto bg-linen/92 backdrop-blur-md border border-cocoa/15 rounded-full px-3.5 sm:px-7 py-2 sm:py-2.5 flex items-center justify-between gap-2 shadow-sm">
+      <a href="index.html" class="flex items-center gap-2 sm:gap-2.5 group min-w-0">
+        <img src="assets/logo1.png" alt="Nutrieat Logo" class="h-8 sm:h-10 w-auto object-contain shrink-0 transition-transform duration-300 group-hover:rotate-6" />
+        <div class="leading-none truncate">
+          <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-leaf block">Nutrieat</span>
+          <span class="hidden sm:block text-[9px] font-bold tracking-[0.18em] text-cocoa uppercase mt-0.5">Eat Good. Feel Good.</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-bold text-cocoa/85">
+        <a href="index.html" class="hover:text-leaf transition-colors">Home</a>
+        <a href="turntable.html" class="text-leaf underline decoration-2 underline-offset-4">Menu & Order</a>
+        <a href="story.html" class="hover:text-leaf transition-colors">Our Journey</a>
+        <a href="menu.html" class="text-xs bg-parchment border border-cocoa/15 px-3 py-1 rounded-full hover:bg-sage/60 transition-colors">Grid View</a>
+      </nav>
+
+      <a href="menu.html" class="shrink-0 bg-leaf text-linen text-xs font-bold uppercase tracking-wider px-4 sm:px-5 py-2 sm:py-2.5 rounded-full hover:bg-espresso transition-colors flex items-center gap-2 shadow-sm">
+        <span>Bag</span>
+        <span id="nav-cart-count" class="bg-sage text-espresso font-display font-bold px-2 py-0.5 rounded-full text-xs">0</span>
+      </a>
+    </div>
+
+    <!-- Mobile Navigation Pill -->
+    <nav class="md:hidden max-w-xs mx-auto mt-2 bg-linen/95 backdrop-blur-md border border-cocoa/15 rounded-full px-4 py-1.5 flex items-center justify-around text-xs font-bold text-cocoa shadow-sm">
+      <a href="index.html" class="hover:text-leaf px-2 py-0.5">Home</a>
+      <span class="text-cocoa/25">•</span>
+      <a href="turntable.html" class="text-leaf px-2 py-0.5">Table Menu</a>
+      <span class="text-cocoa/25">•</span>
+      <a href="menu.html" class="hover:text-leaf px-2 py-0.5">Grid</a>
+      <span class="text-cocoa/25">•</span>
+      <a href="story.html" class="hover:text-leaf px-2 py-0.5">Journey</a>
+    </nav>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- TOP SECTION: 3 CONTENT PANELS (MATCHING YOUR WIREFRAME)   -->
+  <!-- ========================================================= -->
+  <main class="pt-32 sm:pt-28 px-4 sm:px-6 max-w-6xl mx-auto w-full z-20">
+    <div id="info-cards-row" class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5 items-stretch">
+
+      <!-- 1. LEFT CARD: CATEGORY, TITLE & STORY DESCRIPTION -->
+      <div class="md:col-span-4 bg-linen/95 border-2 border-cocoa/15 rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col justify-between text-center">
+        <div>
+          <div id="spot-category" class="text-[11px] font-bold uppercase tracking-[0.18em] text-leaf mb-1.5">
+            OATS & BREAKFAST • BESTSELLER
+          </div>
+          <h1 id="spot-title" class="font-display font-bold text-2xl sm:text-[26px] text-cocoa leading-tight mb-2.5">
+            NUTRIEAT CLASSIC PROTEIN BOWL
+          </h1>
+          <p id="spot-desc" class="text-xs sm:text-sm font-semibold italic text-cocoa/85 leading-relaxed">
+            Creamy protein oats with fresh banana, pomegranate, roasted almonds & dark choco drizzle
+          </p>
+        </div>
+
+        <div class="pt-3 mt-3 border-t border-cocoa/10 text-[11px] font-bold text-cocoa/65">
+          Fresh, wholesome, made to order
+        </div>
+      </div>
+
+      <!-- 2. CENTER CARD: NUTRITION BREAKDOWN & INGREDIENTS -->
+      <div class="md:col-span-4 bg-linen/95 border-2 border-cocoa/15 rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col justify-between text-center">
+        <div>
+          <h2 class="font-display font-bold text-sm sm:text-base uppercase tracking-wider text-cocoa mb-3">
+            Nutrition Breakdown
+          </h2>
+
+          <!-- 4 Sculpted Macro Shields -->
+          <div class="grid grid-cols-4 gap-2 mb-3.5">
+            <div class="macro-shield rounded-xl py-2 px-1 text-linen">
+              <div id="spot-kcal" class="font-display font-bold text-sm sm:text-base leading-none">400</div>
+              <div class="text-[10px] font-semibold text-kraft mt-1">kcal</div>
+            </div>
+            <div class="macro-shield rounded-xl py-2 px-1 text-linen">
+              <div class="font-display font-bold text-sm sm:text-base leading-none text-sage"><span id="spot-protein">21</span>g</div>
+              <div class="text-[10px] font-semibold text-kraft mt-1">Protein</div>
+            </div>
+            <div class="macro-shield rounded-xl py-2 px-1 text-linen">
+              <div class="font-display font-bold text-sm sm:text-base leading-none"><span id="spot-carbs">48</span>g</div>
+              <div class="text-[10px] font-semibold text-kraft mt-1">Carbs</div>
+            </div>
+            <div class="macro-shield rounded-xl py-2 px-1 text-linen">
+              <div class="font-display font-bold text-sm sm:text-base leading-none"><span id="spot-fats">10</span>g</div>
+              <div class="text-[10px] font-semibold text-kraft mt-1">Fat</div>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-[11px] sm:text-xs font-semibold text-cocoa/85 leading-snug">
+          <strong class="text-cocoa">Ingredients:</strong> <span id="spot-ingredients">Rolled Oats, Banana, Pomegranate, Peanut Butter, Almonds</span>
+        </p>
+      </div>
+
+      <!-- 3. RIGHT CARD: ORDER & CUSTOMIZE -->
+      <div class="md:col-span-4 bg-linen/95 border-2 border-cocoa/15 rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col justify-between text-center">
+        <div>
+          <h2 class="font-display font-bold text-sm sm:text-base uppercase tracking-wider text-cocoa mb-2">
+            Order & Customize
+          </h2>
+
+          <!-- Brass-Trimmed Price Plaque -->
+          <div class="flex items-center justify-center gap-3 mb-2.5">
+            <span class="h-[1px] w-8 bg-cocoa/25"></span>
+            <span class="bg-gradient-to-b from-[#C9A86A] to-[#9E7C3E] text-linen font-display font-bold text-xl sm:text-2xl px-5 py-0.5 rounded-lg border border-cocoa/20 shadow-sm">
+              ₹<span id="spot-price">100</span>
+            </span>
+            <span class="h-[1px] w-8 bg-cocoa/25"></span>
+          </div>
+
+          <div class="text-[10px] font-bold uppercase tracking-wider text-cocoa/60 mb-1">Custom Options:</div>
+          <div class="text-[11px] font-bold tracking-wider text-cocoa mb-3">
+            DINE-IN <span class="text-leaf mx-1">•</span> PICKUP <span class="text-leaf mx-1">•</span> DELIVERY
+          </div>
+        </div>
+
+        <div>
+          <button
+            type="button"
+            id="spot-add-btn"
+            onclick="quickAddActiveToBag()"
+            class="w-full bg-leaf text-linen font-display font-bold text-sm sm:text-base uppercase tracking-wider py-2.5 px-5 rounded-xl border border-brass/50 hover:bg-espresso transition-colors shadow-md mb-1.5"
+          >
+            Add to Bag
+          </button>
+          <a href="menu.html" class="block text-[11px] font-bold text-cocoa/75 hover:text-leaf transition-colors">
+            Customize Add-Ons (+ Whey, Seeds) →
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+<!-- ========================================================= -->
+  <!-- BOTTOM STAGE: FULL-WIDTH WOODEN CAFE TURNTABLE            -->
+  <!-- ========================================================= -->
+  <section id="turntable-stage" class="relative w-full h-[380px] sm:h-[450px] md:h-[510px] mt-1 overflow-hidden select-none">
+
+    <!-- LEFT WOODEN ARROW BUTTON -->
+    <button
+      type="button"
+      onclick="spinTable(-1)"
+      aria-label="Previous Dish"
+      class="wood-arrow-btn absolute left-3 sm:left-7 md:left-10 top-1/2 -translate-y-1/2 z-30 w-12 h-11 sm:w-14 sm:h-12 rounded-xl text-[#F3DFA8] flex items-center justify-center text-xl sm:text-2xl font-bold"
+    >
+      ←
+    </button>
+
+    <!-- RIGHT WOODEN ARROW BUTTON -->
+    <button
+      type="button"
+      onclick="spinTable(1)"
+      aria-label="Next Dish"
+      class="wood-arrow-btn absolute right-3 sm:right-7 md:right-10 top-1/2 -translate-y-1/2 z-30 w-12 h-11 sm:w-14 sm:h-12 rounded-xl text-[#F3DFA8] flex items-center justify-center text-xl sm:text-2xl font-bold"
+    >
+      →
+    </button>
+
+    <!-- THE ROTATING WOODEN CAFE TABLE (Matches your drawn red arc) -->
+    <div
+      id="round-table"
+      class="absolute left-1/2 top-[16px] sm:top-[20px] -translate-x-1/2 w-[1250px] h-[1250px] sm:w-[1750px] sm:h-[1750px] md:w-[2100px] md:h-[2100px] rounded-full flex items-center justify-center"
+    >
+      <!-- Your Custom Round Wooden Table PNG (scale-125 trims transparent margins) -->
+      <img
+        src="assets/table.png"
+        alt="Wooden Cafe Table"
+        class="w-full h-full object-contain scale-125 pointer-events-none select-none drop-shadow-[0_-18px_40px_rgba(36,27,18,0.28)]"
+      />
+
+      <!-- Dish Cutouts Layer -->
+      <div id="table-dishes-layer" class="absolute inset-0"></div>
+    </div>
+
+  </section>
+<!-- ========================================================= -->
+  <!-- BOTTOM STAGE: LARGE WOODEN CAFE TURNTABLE                 -->
+  <!-- ========================================================= -->
+  <section id="turntable-stage" class="relative w-full h-[360px] sm:h-[430px] md:h-[480px] mt-2 overflow-hidden select-none">
+
+    <!-- LEFT WOODEN ARROW BUTTON -->
+    <button
+      type="button"
+      onclick="spinTable(-1)"
+      aria-label="Previous Dish"
+      class="wood-arrow-btn absolute left-3 sm:left-8 md:left-14 top-1/2 -translate-y-1/2 z-30 w-12 h-11 sm:w-14 sm:h-12 rounded-xl text-[#F3DFA8] flex items-center justify-center text-xl sm:text-2xl font-bold"
+    >
+      ←
+    </button>
+
+    <!-- RIGHT WOODEN ARROW BUTTON -->
+    <button
+      type="button"
+      onclick="spinTable(1)"
+      aria-label="Next Dish"
+      class="wood-arrow-btn absolute right-3 sm:right-8 md:right-14 top-1/2 -translate-y-1/2 z-30 w-12 h-11 sm:w-14 sm:h-12 rounded-xl text-[#F3DFA8] flex items-center justify-center text-xl sm:text-2xl font-bold"
+    >
+      →
+    </button>
+
+    <!-- THE ROTATING WOODEN CAFE TABLE (Scaled up so wood spans full width) -->
+    <div
+      id="round-table"
+      class="absolute left-1/2 top-[12px] sm:top-[16px] -translate-x-1/2 w-[920px] h-[920px] sm:w-[1260px] sm:h-[1260px] md:w-[1520px] md:h-[1520px] rounded-full flex items-center justify-center"
+    >
+      <!-- Your Custom Round Wooden Table PNG -->
+      <img
+        src="assets/table.png"
+        alt="Wooden Cafe Table"
+        class="w-full h-full object-contain pointer-events-none select-none drop-shadow-[0_-18px_40px_rgba(36,27,18,0.28)]"
+      />
+
+      <!-- Dish Cutouts Layer -->
+      <div id="table-dishes-layer" class="absolute inset-0"></div>
+    </div>
+
+  </section>
+
+  <script>
+    // ALL 8 MENU ITEMS (Starts on Classic Protein Bowl so the hero view matches your mockup!)
+    const MENU_ITEMS = [
+      {
+        id: 'classic-protein-bowl',
+        category: 'OATS & BREAKFAST • BESTSELLER',
+        name: 'NUTRIEAT CLASSIC PROTEIN BOWL',
+        price: 100,
+        kcal: 400,
+        protein: 21,
+        carbs: 48,
+        fats: 10,
+        desc: 'Creamy protein oats with fresh banana, pomegranate, roasted almonds & dark choco drizzle.',
+        ingredients: 'Rolled Oats, Banana, Pomegranate, Peanut Butter, Almonds',
+        image: 'assets/high_protein.png',
+        isGlass: false
+      },
+      {
+        id: 'banana-pb-sandwich',
+        category: 'SANDWICHES • PRE-WORKOUT',
+        name: 'BANANA PEANUT BUTTER SANDWICH',
+        price: 70,
+        kcal: 330,
+        protein: 9,
+        carbs: 48,
+        fats: 12,
+        desc: 'Golden-toasted bread generously layered with creamy peanut butter and fresh ripe banana slices.',
+        ingredients: 'Toasted Bread, Creamy Peanut Butter, Ripe Banana',
+        image: 'assets/peanut_butter.png',
+        isGlass: false
+      },
+      {
+        id: 'high-protein-shake',
+        category: 'SHAKES & WHEY • 37G PROTEIN',
+        name: 'NUTRIEAT HIGH PROTEIN SHAKE',
+        price: 150,
+        kcal: 450,
+        protein: 37,
+        carbs: 47,
+        fats: 14,
+        desc: 'Thick, chilled recovery shake blended with a full whey scoop, milk, banana, oats & peanut butter.',
+        ingredients: 'Whey Scoop, Chilled Milk, Banana, Rolled Oats, Peanut Butter',
+        image: 'assets/highproteinshake.jpeg',
+        isGlass: true
+      },
+      {
+        id: 'rice-cake-sandwich',
+        category: 'SANDWICHES • LIGHT & CRUNCHY',
+        name: 'RICE CAKE SANDWICH',
+        price: 50,
+        kcal: 200,
+        protein: 5,
+        carbs: 29,
+        fats: 8,
+        desc: 'Crispy whole-grain rice cakes layered with creamy peanut butter and fresh banana coins.',
+        ingredients: 'Whole-Grain Rice Cakes, Peanut Butter, Fresh Banana',
+        image: 'assets/ricecake.jpeg',
+        isGlass: false
+      },
+      {
+        id: 'creamy-whey',
+        category: 'SHAKES & WHEY • SMOOTH & RICH',
+        name: 'NUTRIEAT CREAMY WHEY',
+        price: 100,
+        kcal: 240,
+        protein: 30,
+        carbs: 12,
+        fats: 6,
+        desc: '1 full scoop of quality whey protein shaken ice-cold with creamy milk for a 30g protein hit.',
+        ingredients: '1 Scoop Whey Protein, Chilled Milk',
+        image: 'assets/whey+milk.png',
+        isGlass: true
+      },
+      {
+        id: 'basic-oats-bowl',
+        category: 'OATS & BREAKFAST • EVERYDAY FUEL',
+        name: 'NUTRIEAT BASIC OATS BOWL',
+        price: 80,
+        kcal: 450,
+        protein: 13,
+        carbs: 65,
+        fats: 16,
+        desc: 'Slow-soaked rolled oats topped with fresh banana slices, almonds, seeds & creamy peanut butter.',
+        ingredients: 'Rolled Oats, Milk, Fresh Banana, Peanut Butter, Almonds',
+        image: 'assets/basic_oats.png',
+        isGlass: false
+      },
+      {
+        id: 'hydro-whey',
+        category: 'SHAKES & WHEY • LEAN & FAST',
+        name: 'NUTRIEAT HYDRO WHEY',
+        price: 80,
+        kcal: 120,
+        protein: 24,
+        carbs: 3,
+        fats: 1,
+        desc: 'Ultra-lean 120 kcal post-workout shake—1 full scoop of whey shaken ice-cold with purified water.',
+        ingredients: '1 Scoop Whey Protein, Chilled Purified Water',
+        image: 'assets/whey+water.png',
+        isGlass: true
+      },
+      {
+        id: 'basic-shake',
+        category: 'SHAKES & WHEY • WHOLE-FOOD BLEND',
+        name: 'NUTRIEAT BASIC SHAKE',
+        price: 120,
+        kcal: 300,
+        protein: 16,
+        carbs: 44,
+        fats: 12,
+        desc: 'Smooth natural protein shake blended with chilled milk, ripe banana, oats & roasted peanut butter.',
+        ingredients: 'Chilled Milk, Ripe Banana, Peanut Butter, Rolled Oats',
+        image: 'assets/basicoatsshake.jpeg',
+        isGlass: true
+      }
+    ];
+
+    const totalItems = MENU_ITEMS.length;
+    const stepAngle = 360 / totalItems; // 45 degrees per item
+    let currentStep = 0;
+    let isWheelLocked = false;
+
+    function getTableRadius() {
+      const table = document.getElementById('round-table');
+      return table ? table.offsetWidth / 2 : 530;
+    }
+
+    function buildWoodenTable() {
+      const R = getTableRadius();
+      const dishOrbitRadius = R * 0.58; // Adjust between 0.65 - 0.75 if needed to match your table.png rim
+
+      // Place all 8 Dishes directly onto table.png (NO circle borders)
+      const dishesLayer = document.getElementById('table-dishes-layer');
+      dishesLayer.innerHTML = MENU_ITEMS.map((item, idx) => {
+        const baseDeg = -90 + idx * stepAngle;
+        return `
+          <div
+            class="dish-slot"
+            data-index="${idx}"
+            data-base-deg="${baseDeg}"
+            onclick="selectDish(${idx})"
+            style="transform: translate(-50%, -50%) rotate(${baseDeg}deg) translate(${dishOrbitRadius}px) rotate(${-baseDeg}deg);"
+          >
+            <div class="dish-inner flex items-center justify-center">
+              <img
+                src="${item.image}"
+                alt="${item.name}"
+                class="dish-cutout ${item.isGlass ? 'w-24 h-32 sm:w-32 sm:h-44 md:w-36 md:h-48 object-contain rounded-2xl' : 'w-28 h-28 sm:w-40 sm:h-40 md:w-44 md:h-44 object-contain rounded-full'} pointer-events-none"
+              />
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      rotateTableToCurrentStep(true);
+    }
+    function spinTable(direction) {
+      currentStep += direction;
+      rotateTableToCurrentStep(false);
+    }
+
+    function selectDish(targetIndex) {
+      const activeIndex = ((currentStep % totalItems) + totalItems) % totalItems;
+      let diff = targetIndex - activeIndex;
+      if (diff > totalItems / 2) diff -= totalItems;
+      if (diff < -totalItems / 2) diff += totalItems;
+      currentStep += diff;
+      rotateTableToCurrentStep(false);
+    }
+
+    function rotateTableToCurrentStep(immediate = false) {
+      const activeIndex = ((currentStep % totalItems) + totalItems) % totalItems;
+      const tableRotation = -currentStep * stepAngle;
+      const R = getTableRadius();
+      const dishOrbitRadius = R * 0.72;
+
+      const tableEl = document.getElementById('round-table');
+      const duration = immediate ? 0 : 0.75;
+
+      // Spin the wooden tabletop
+      gsap.to(tableEl, {
+        rotation: tableRotation,
+        duration,
+        ease: 'back.out(1.2)'
+      });
+
+      // Counter-rotate every dish so bowls & glasses remain upright on the table
+      document.querySelectorAll('.dish-slot').forEach((slot) => {
+        const idx = Number(slot.dataset.index);
+        const baseDeg = Number(slot.dataset.baseDeg);
+        const isActive = idx === activeIndex;
+
+        slot.classList.toggle('is-active', isActive);
+        slot.style.zIndex = isActive ? 25 : 15;
+
+        const innerEl = slot.querySelector('.dish-inner');
+
+        gsap.to(slot, {
+          duration,
+          ease: 'back.out(1.2)',
+          onUpdate: function () {
+            const curTableRot = gsap.getProperty(tableEl, 'rotation');
+            const upright = -(baseDeg + curTableRot);
+            slot.style.transform = `translate(-50%, -50%) rotate(${baseDeg}deg) translate(${dishOrbitRadius}px) rotate(${upright}deg)`;
+          },
+          onComplete: function () {
+            const finalUpright = -(baseDeg + tableRotation);
+            slot.style.transform = `translate(-50%, -50%) rotate(${baseDeg}deg) translate(${dishOrbitRadius}px) rotate(${finalUpright}deg)`;
+          }
+        });
+
+        // Hero center dish scales up slightly larger on the table
+        gsap.to(innerEl, {
+          scale: isActive ? 1.18 : 0.88,
+          duration: immediate ? 0 : 0.45,
+          ease: 'power2.out'
+        });
+      });
+
+      updateTopCards(activeIndex, immediate);
+    }
+
+    function updateTopCards(index, immediate = false) {
+      const item = MENU_ITEMS[index];
+      const row = document.getElementById('info-cards-row');
+
+      const applyText = () => {
+        document.getElementById('spot-category').textContent = item.category;
+        document.getElementById('spot-title').textContent = item.name;
+        document.getElementById('spot-desc').textContent = item.desc;
+        document.getElementById('spot-kcal').textContent = item.kcal;
+        document.getElementById('spot-protein').textContent = item.protein;
+        document.getElementById('spot-carbs').textContent = item.carbs;
+        document.getElementById('spot-fats').textContent = item.fats;
+        document.getElementById('spot-ingredients').textContent = item.ingredients;
+        document.getElementById('spot-price').textContent = item.price;
+      };
+
+      if (immediate) {
+        applyText();
+        return;
+      }
+
+      gsap.to(row, {
+        y: 6,
+        opacity: 0.45,
+        duration: 0.15,
+        ease: 'power1.in',
+        onComplete: () => {
+          applyText();
+          gsap.to(row, {
+            y: 0,
+            opacity: 1,
+            duration: 0.3,
+            ease: 'power3.out'
+          });
+        }
+      });
+    }
+
+    // Add active item straight into shared localStorage cart
+    function quickAddActiveToBag() {
+      const activeIndex = ((currentStep % totalItems) + totalItems) % totalItems;
+      const item = MENU_ITEMS[activeIndex];
+      const cart = JSON.parse(localStorage.getItem('nutrieat_cart') || '[]');
+
+      cart.push({
+        uid: Date.now() + Math.random(),
+        name: item.name,
+        addons: [],
+        qty: 1,
+        unitPrice: item.price,
+        unitKcal: item.kcal,
+        unitProtein: item.protein
+      });
+
+      localStorage.setItem('nutrieat_cart', JSON.stringify(cart));
+      updateCartBadge();
+
+      const btn = document.getElementById('spot-add-btn');
+      btn.textContent = '✓ Added to Bag!';
+      btn.classList.replace('bg-leaf', 'bg-espresso');
+      setTimeout(() => {
+        btn.textContent = 'Add to Bag';
+        btn.classList.replace('bg-espresso', 'bg-leaf');
+      }, 1100);
+    }
+
+    function updateCartBadge() {
+      const cart = JSON.parse(localStorage.getItem('nutrieat_cart') || '[]');
+      const count = cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById('nav-cart-count').textContent = count;
+    }
+
+    // Mouse Wheel Spin on Table
+    document.getElementById('turntable-stage').addEventListener('wheel', (e) => {
+      e.preventDefault();
+      if (isWheelLocked) return;
+      isWheelLocked = true;
+      spinTable(e.deltaY > 0 ? 1 : -1);
+      setTimeout(() => { isWheelLocked = false; }, 320);
+    }, { passive: false });
+
+    // Touch Swipe Spin on Mobile
+    let touchStartX = 0;
+    document.getElementById('turntable-stage').addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    document.getElementById('turntable-stage').addEventListener('touchend', (e) => {
+      const diffX = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diffX) > 35) {
+        spinTable(diffX < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
+    // Keyboard Arrows
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') spinTable(1);
+      if (e.key === 'ArrowLeft') spinTable(-1);
+    });
+
+    // Rebuild orbit positions smoothly if window resizes
+    window.addEventListener('resize', () => {
+      buildWoodenTable();
+    });
+
+    buildWoodenTable();
+    updateCartBadge();
+  </script>
+</body>
+</html>
