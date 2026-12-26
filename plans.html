@@ -139,6 +139,115 @@
 
       <div id="combos-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </section>
+    <!-- ========================================================= -->
+    <!-- CUSTOM SUBSCRIPTION BUILDER (15 / 30 / 45 DAYS | 9–11% OFF) -->
+    <!-- ========================================================= -->
+    <section id="custom-builder" class="mb-20 page-enter">
+      <div class="bg-linen border-2 border-leaf/35 rounded-[2.5rem] p-6 sm:p-8 shadow-sm">
+        
+        <!-- Header + Duration Toggle -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="inline-block bg-sage/60 text-leaf text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-2">
+              Build Your Own Plan • 9–11% Off
+            </span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-cocoa">Customize Your Subscription</h2>
+            <p class="text-xs sm:text-sm font-semibold text-cocoa/80 mt-1">
+              Pick the items you want daily—your discount automatically scales up with longer plans.
+            </p>
+          </div>
+
+          <!-- 15 / 30 / 45 Days Toggle -->
+          <div class="inline-flex bg-parchment border border-cocoa/15 rounded-full p-1 self-start md:self-auto">
+            <button type="button" onclick="setCustomDuration(15)" data-cdur="15" class="cdur-btn px-4 py-2 rounded-full text-xs font-bold text-cocoa transition-all">
+              15 Days • 9% Off
+            </button>
+            <button type="button" onclick="setCustomDuration(30)" data-cdur="30" class="cdur-btn px-4 py-2 rounded-full text-xs font-bold bg-leaf text-linen shadow-sm transition-all">
+              30 Days • 10% Off
+            </button>
+            <button type="button" onclick="setCustomDuration(45)" data-cdur="45" class="cdur-btn px-4 py-2 rounded-full text-xs font-bold text-cocoa transition-all">
+              45 Days • 11% Off
+            </button>
+          </div>
+        </div>
+
+        <!-- Builder Grid: Item Picker (Left) + Live Summary (Right) -->
+        <div class="grid lg:grid-cols-12 gap-6 items-start">
+          
+          <!-- Left: All 10 Menu Items with +/- Counters -->
+          <div id="custom-items-list" class="lg:col-span-7 grid sm:grid-cols-2 gap-3"></div>
+
+          <!-- Right: Live Pricing & Nutrition Summary -->
+          <div class="lg:col-span-5 bg-parchment/80 border-2 border-cocoa/15 rounded-3xl p-5 sm:p-6 space-y-4 lg:sticky lg:top-28">
+            <div class="flex items-center justify-between border-b border-cocoa/10 pb-3">
+              <h3 class="font-display font-bold text-xl text-cocoa">Your Daily Plan</h3>
+              <span id="custom-badge" class="bg-promoRed text-linen text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                10% Off
+              </span>
+            </div>
+
+            <!-- Selected Items Breakdown -->
+            <div id="custom-selected-list" class="space-y-2 text-xs font-semibold text-cocoa/80 min-h-[60px]">
+              <p class="italic text-cocoa/55 py-2">Tap "+" on any item to start building your daily plan.</p>
+            </div>
+
+            <!-- Daily Macros Strip -->
+            <div class="grid grid-cols-2 gap-2 text-center">
+              <div class="bg-linen rounded-2xl p-2.5 border border-cocoa/10">
+                <div class="font-display font-bold text-lg text-cocoa"><span id="custom-daily-kcal">0</span></div>
+                <div class="text-[10px] font-bold uppercase text-cocoa/65">Kcal / Day</div>
+              </div>
+              <div class="bg-sage/65 rounded-2xl p-2.5 border border-leaf/25">
+                <div class="font-display font-bold text-lg text-leaf"><span id="custom-daily-protein">0</span>g</div>
+                <div class="text-[10px] font-bold uppercase text-espresso">Protein / Day</div>
+              </div>
+            </div>
+
+            <!-- Price Breakdown -->
+            <div class="space-y-1.5 text-xs font-bold pt-2 border-t border-cocoa/10">
+              <div class="flex justify-between text-cocoa/75">
+                <span>Daily Value</span>
+                <span>₹<span id="custom-daily-price">0</span> / day</span>
+              </div>
+              <div class="flex justify-between text-cocoa/75">
+                <span>Regular (<span id="custom-days-label">30</span> Days)</span>
+                <span class="line-through">₹<span id="custom-regular-total">0</span></span>
+              </div>
+              <div class="flex justify-between text-promoRed">
+                <span>Subscription Savings (<span id="custom-disc-label">10</span>%)</span>
+                <span>−₹<span id="custom-savings">0</span></span>
+              </div>
+            </div>
+
+            <!-- Final Total -->
+            <div class="flex items-center justify-between pt-2 border-t border-cocoa/15">
+              <span class="font-bold text-sm text-cocoa">Total Payable</span>
+              <span class="font-display font-bold text-3xl text-espresso">₹<span id="custom-final-total">0</span></span>
+            </div>
+
+            <!-- Customer Name + Delivery/Pickup Note -->
+            <input
+              type="text"
+              id="custom-sub-name"
+              oninput="updateCustomSummary()"
+              placeholder="Your Name *"
+              class="w-full bg-linen border border-cocoa/15 rounded-xl px-3.5 py-2.5 text-xs font-bold text-cocoa placeholder:text-cocoa/45 focus:outline-none focus:border-leaf"
+            />
+
+            <a
+              id="custom-whatsapp-btn"
+              href="#"
+              target="_blank"
+              onclick="return validateCustomSub(event)"
+              class="w-full flex items-center justify-center gap-2 bg-leaf text-linen font-display font-bold text-base py-3.5 px-6 rounded-full hover:bg-espresso transition-colors shadow-md opacity-50 pointer-events-none"
+            >
+              <span>Start Custom Plan on WhatsApp ↗</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
 
   </main>
 
@@ -464,6 +573,156 @@
       { y: 18, opacity: 0 },
       { y: 0, opacity: 1, duration: 0.5, stagger: 0.08, ease: "power3.out", clearProps: "all" }
     );
+
+        // All 10 Menu Items for the Custom Subscription Builder (synced with menu.html)
+    const CUSTOM_MENU_ITEMS = [
+      { id: 'basic-oats-bowl', name: 'Basic Oats Bowl', price: 80, kcal: 363, protein: 13 },
+      { id: 'classic-protein-bowl', name: 'Classic Protein Bowl', price: 100, kcal: 449, protein: 21 },
+      { id: 'whey-protein-oats-bowl', name: 'Whey Protein Oats Bowl', price: 150, kcal: 619, protein: 35 },
+      { id: 'banana-pb-sandwich', name: 'Banana PB Sandwich', price: 70, kcal: 398, protein: 11 },
+      { id: 'rice-cake-sandwich', name: 'Rice Cake Sandwich', price: 70, kcal: 224, protein: 9 },
+      { id: 'high-protein-smoothie', name: 'High Protein Smoothie', price: 150, kcal: 621, protein: 36 },
+      { id: 'chocolate-oats-smoothie', name: 'Chocolate Oats Smoothie', price: 120, kcal: 498, protein: 23 },
+      { id: 'oats-smoothie', name: 'Oats Smoothie', price: 110, kcal: 470, protein: 20 },
+      { id: 'creamy-whey-shake', name: 'Creamy Whey Shake', price: 110, kcal: 234.3, protein: 24.6 },
+      { id: 'hydro-whey-shake', name: 'Hydro Whey Shake', price: 90, kcal: 76, protein: 15.3 }
+    ];
+
+    const DURATION_DISCOUNTS = {
+      15: 9,   // 9% off for 15 days
+      30: 10,  // 10% off for 30 days
+      45: 11   // 11% off for 45 days
+    };
+
+    let customDuration = 30;
+    const customQty = {}; // { itemId: qty }
+
+    function setCustomDuration(days) {
+      customDuration = days;
+      document.querySelectorAll('.cdur-btn').forEach(btn => {
+        if (Number(btn.dataset.cdur) === days) {
+          btn.className = 'cdur-btn px-4 py-2 rounded-full text-xs font-bold bg-leaf text-linen shadow-sm transition-all';
+        } else {
+          btn.className = 'cdur-btn px-4 py-2 rounded-full text-xs font-bold text-cocoa transition-all';
+        }
+      });
+      updateCustomSummary();
+    }
+
+    function changeCustomItem(id, delta) {
+      const next = Math.max(0, Math.min(5, (customQty[id] || 0) + delta));
+      if (next === 0) {
+        delete customQty[id];
+      } else {
+        customQty[id] = next;
+      }
+      renderCustomItems();
+      updateCustomSummary();
+    }
+
+    function renderCustomItems() {
+      const list = document.getElementById('custom-items-list');
+      list.innerHTML = CUSTOM_MENU_ITEMS.map(item => {
+        const qty = customQty[item.id] || 0;
+        return `
+          <div class="flex items-center justify-between gap-2 p-3 rounded-2xl border-2 transition-all ${qty > 0 ? 'border-leaf bg-sage/30' : 'border-cocoa/15 bg-parchment/50'}">
+            <div class="min-w-0">
+              <div class="font-display font-bold text-sm text-cocoa truncate">${item.name}</div>
+              <div class="text-[11px] font-bold text-leaf">₹${item.price} • ${item.protein}g P • ${item.kcal} kcal</div>
+            </div>
+            <div class="flex items-center bg-linen border border-cocoa/15 rounded-full px-1 py-0.5 shrink-0">
+              <button type="button" onclick="changeCustomItem('${item.id}', -1)" class="w-6 h-6 rounded-full font-bold text-sm text-cocoa hover:bg-sand">−</button>
+              <span class="w-6 text-center font-display font-bold text-xs text-espresso">${qty}</span>
+              <button type="button" onclick="changeCustomItem('${item.id}', 1)" class="w-6 h-6 rounded-full font-bold text-sm text-cocoa hover:bg-sand">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateCustomSummary() {
+      const discountPct = DURATION_DISCOUNTS[customDuration];
+      const selectedEntries = Object.entries(customQty).map(([id, qty]) => {
+        const item = CUSTOM_MENU_ITEMS.find(i => i.id === id);
+        return { ...item, qty };
+      });
+
+      let dailyPrice = 0, dailyKcal = 0, dailyProtein = 0;
+      selectedEntries.forEach(e => {
+        dailyPrice += e.price * e.qty;
+        dailyKcal += e.kcal * e.qty;
+        dailyProtein += e.protein * e.qty;
+      });
+
+      const regularTotal = dailyPrice * customDuration;
+      const savings = Math.round(regularTotal * (discountPct / 100));
+      const finalTotal = regularTotal - savings;
+
+      document.getElementById('custom-badge').textContent = `${discountPct}% Off`;
+      document.getElementById('custom-days-label').textContent = customDuration;
+      document.getElementById('custom-disc-label').textContent = discountPct;
+      document.getElementById('custom-daily-price').textContent = dailyPrice.toLocaleString('en-IN');
+      document.getElementById('custom-daily-kcal').textContent = Math.round(dailyKcal);
+      document.getElementById('custom-daily-protein').textContent = Number(dailyProtein.toFixed(1));
+      document.getElementById('custom-regular-total').textContent = regularTotal.toLocaleString('en-IN');
+      document.getElementById('custom-savings').textContent = savings.toLocaleString('en-IN');
+      document.getElementById('custom-final-total').textContent = finalTotal.toLocaleString('en-IN');
+
+      const selectedEl = document.getElementById('custom-selected-list');
+      const waBtn = document.getElementById('custom-whatsapp-btn');
+
+      if (selectedEntries.length === 0) {
+        selectedEl.innerHTML = `<p class="italic text-cocoa/55 py-2">Tap "+" on any item to start building your daily plan.</p>`;
+        waBtn.classList.add('opacity-50', 'pointer-events-none');
+        waBtn.href = '#';
+        return;
+      }
+
+      selectedEl.innerHTML = selectedEntries.map(e => `
+        <div class="flex justify-between items-center bg-linen/90 px-3 py-1.5 rounded-xl border border-cocoa/10">
+          <span>${e.qty}× ${e.name}</span>
+          <span class="font-bold text-espresso">₹${e.price * e.qty}/day</span>
+        </div>
+      `).join('');
+
+      waBtn.classList.remove('opacity-50', 'pointer-events-none');
+
+      const name = document.getElementById('custom-sub-name').value.trim() || 'Guest';
+      const itemLines = selectedEntries.map(e => `• ${e.qty}× ${e.name} (₹${e.price * e.qty}/day)`).join('\n');
+      const msg =
+        `Hey Nutrieat! 👋 I'd like to start a *Custom Subscription Plan*:\n\n` +
+        `${itemLines}\n\n` +
+        `• Duration: *${customDuration} Days* (${discountPct}% Off)\n` +
+        `• Daily Macros: ~${Math.round(dailyKcal)} kcal • ${Number(dailyProtein.toFixed(1))}g Protein\n` +
+        `• Regular Total: ₹${regularTotal.toLocaleString('en-IN')}\n` +
+        `• Savings: ₹${savings.toLocaleString('en-IN')}\n` +
+        `• Final Total: *₹${finalTotal.toLocaleString('en-IN')}*\n` +
+        `• Name: ${name}\n\n` +
+        `Please share payment & start details!`;
+
+      waBtn.href = `https://wa.me/${STALL_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function validateCustomSub(e) {
+      if (Object.keys(customQty).length === 0) {
+        e.preventDefault();
+        return false;
+      }
+      const name = document.getElementById('custom-sub-name').value.trim();
+      if (!name) {
+        alert('Please enter your name so we can set up your custom plan!');
+        document.getElementById('custom-sub-name').focus();
+        e.preventDefault();
+        return false;
+      }
+      updateCustomSummary();
+      return true;
+    }
+
+    // Initialize builder
+    renderCustomItems();
+    updateCustomSummary();
+
   </script>
 </body>
 </html>
