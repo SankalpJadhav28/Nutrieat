@@ -108,12 +108,12 @@
         COMBOS & <span class="text-leaf">SUBSCRIPTIONS</span>
       </h1>
       <p class="text-cocoa/85 font-semibold text-base">
-        Pair your favorite bowls, sandwiches & shakes for instant savings—or lock in a 15-, 30-, or 45-day daily habit and save up to ₹1,404.
+        Pair your favorite bowls, sandwiches & shakes for instant savings—or lock in a 15-, 30-, or 45-day daily habit and save up to ₹1,872.
       </p>
     </div>
 
     <!-- ========================================================= -->
-    <!-- SECTION 1: PREDEFINED SUBSCRIPTION PLANS (4–12% OFF)      -->
+    <!-- SECTION 1: PREDEFINED SUBSCRIPTION PLANS (8–16% OFF)      -->
     <!-- ========================================================= -->
     <section class="mb-20 page-enter">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
@@ -125,13 +125,13 @@
         <!-- 15 / 30 / 45 Days Toggle -->
         <div class="inline-flex bg-parchment border border-cocoa/15 rounded-full p-1 self-start sm:self-auto">
           <button type="button" onclick="setPlanDuration(15)" data-dur="15" class="dur-btn px-4 py-2 rounded-full text-xs font-bold text-cocoa transition-all">
-            15 Days • 4% Off
+            15 Days • 8% Off
           </button>
           <button type="button" onclick="setPlanDuration(30)" data-dur="30" class="dur-btn px-4 py-2 rounded-full text-xs font-bold bg-leaf text-linen shadow-sm transition-all">
-            30 Days • 8% Off
+            30 Days • 12% Off
           </button>
           <button type="button" onclick="setPlanDuration(45)" data-dur="45" class="dur-btn px-4 py-2 rounded-full text-xs font-bold text-cocoa transition-all">
-            45 Days • 12% Off
+            45 Days • 16% Off
           </button>
         </div>
       </div>
@@ -152,7 +152,7 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- SECTION 3: CUSTOM SUBSCRIPTION BUILDER (4–12% OFF)        -->
+    <!-- SECTION 3: CUSTOM SUBSCRIPTION BUILDER (8–16% OFF)        -->
     <!-- ========================================================= -->
     <section id="custom-builder" class="mb-10 page-enter">
       <div class="bg-linen border-2 border-leaf/35 rounded-[2.5rem] p-6 sm:p-8 shadow-sm">
@@ -161,7 +161,7 @@
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
           <div>
             <span class="inline-block bg-sage/60 text-leaf text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-2">
-              Build Your Own Plan • 4–12% Off
+              Build Your Own Plan • 8–16% Off
             </span>
             <h2 class="font-display font-bold text-3xl sm:text-4xl text-cocoa">Customize Your Subscription</h2>
             <p class="text-xs sm:text-sm font-semibold text-cocoa/80 mt-1">
@@ -172,13 +172,13 @@
           <!-- 15 / 30 / 45 Days Toggle -->
           <div class="inline-flex bg-parchment border border-cocoa/15 rounded-full p-1 self-start md:self-auto">
             <button type="button" onclick="setCustomDuration(15)" data-cdur="15" class="cdur-btn px-4 py-2 rounded-full text-xs font-bold text-cocoa transition-all">
-              15 Days • 4% Off
+              15 Days • 8% Off
             </button>
             <button type="button" onclick="setCustomDuration(30)" data-cdur="30" class="cdur-btn px-4 py-2 rounded-full text-xs font-bold bg-leaf text-linen shadow-sm transition-all">
-              30 Days • 8% Off
+              30 Days • 12% Off
             </button>
             <button type="button" onclick="setCustomDuration(45)" data-cdur="45" class="cdur-btn px-4 py-2 rounded-full text-xs font-bold text-cocoa transition-all">
-              45 Days • 12% Off
+              45 Days • 16% Off
             </button>
           </div>
         </div>
@@ -194,7 +194,7 @@
             <div class="flex items-center justify-between border-b border-cocoa/10 pb-3">
               <h3 class="font-display font-bold text-xl text-cocoa">Your Daily Plan</h3>
               <span id="custom-badge" class="bg-promoRed text-linen text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
-                8% Off
+                12% Off
               </span>
             </div>
 
@@ -226,7 +226,7 @@
                 <span class="line-through">₹<span id="custom-regular-total">0</span></span>
               </div>
               <div class="flex justify-between text-promoRed">
-                <span>Subscription Savings (<span id="custom-disc-label">8</span>%)</span>
+                <span>Subscription Savings (<span id="custom-disc-label">12</span>%)</span>
                 <span>−₹<span id="custom-savings">0</span></span>
               </div>
             </div>
@@ -306,9 +306,9 @@
 
     // Shared discount ladder (used by both predefined & custom subscriptions)
     const DURATION_DISCOUNTS = {
-      15: 4,   // 4% off for 15 days
-      30: 8,   // 8% off for 30 days
-      45: 12   // 12% off for 45 days
+      15: 8,   // 8% off for 15 days
+      30: 12,  // 12% off for 30 days
+      45: 16   // 16% off for 45 days
     };
 
     // ---------------------------------------------------------
