@@ -6,19 +6,22 @@
   <title>Our Journey — Nutrieat</title>
   <meta name="description" content="How a group of friends in their 20s started Nutrieat outside Sahyadri Ground, Tilak Nagar, Mumbai." />
   <meta property="og:title" content="The Nutrieat Journey — Eat Good. Feel Good." />
-  <meta property="og:description" content="From kitchen experiments to serving fresh oats bowls & whey smoothies at Tilak Nagar (7 AM – 11 AM)." />
+  <meta property="og:description" content="From kitchen experiments to serving fresh oats bowls & whey smoothies at Tilak Nagar (7 AM – 11 AM & 6 PM – 10 PM)." />
   <meta property="og:image" content="assets/logo1.png" />
   <meta property="og:type" content="website" />
   <link rel="icon" href="assets/logo1.png" type="image/png" />
 
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Patrick+Hand&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 
+  <!-- Tailwind CSS (Play CDN) & GSAP -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
+  <!-- Tailwind Custom Theme -->
   <script>
     tailwind.config = {
       theme: {
@@ -57,7 +60,9 @@
 </head>
 <body class="font-sans linen-texture antialiased selection:bg-sage selection:text-espresso">
 
-  <!-- SHARED NAVBAR -->
+  <!-- ========================================================= -->
+  <!-- SHARED PILL NAVBAR                                        -->
+  <!-- ========================================================= -->
   <header class="fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 py-3 sm:py-4">
     <div class="max-w-6xl mx-auto bg-linen/90 backdrop-blur-md border border-cocoa/15 rounded-full px-3.5 sm:px-7 py-2 sm:py-2.5 flex items-center justify-between gap-2 shadow-sm">
       <a href="index.html" class="flex items-center gap-2 sm:gap-2.5 group min-w-0">
@@ -68,35 +73,38 @@
         </div>
       </a>
 
+      <!-- Desktop Navigation -->
       <nav class="hidden md:flex items-center gap-8 text-sm font-bold text-cocoa/85">
         <a href="index.html" class="hover:text-leaf transition-colors">Home</a>
         <a href="menu.html" class="hover:text-leaf transition-colors">Menu</a>
         <a href="plans.html" class="hover:text-leaf transition-colors">Combos & Plans</a>
-
         <a href="story.html" class="text-leaf underline decoration-2 underline-offset-4">Journey</a>
       </nav>
 
-      <a href="https://instagram.com/nutrieatofficial" target="_blank" class="magnetic-btn shrink-0 bg-sage text-espresso text-[10px] sm:text-xs font-bold uppercase tracking-wider px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full border border-leaf/20 hover:bg-leaf hover:text-linen">
+      <!-- Instagram CTA -->
+      <a href="https://instagram.com/nutrieatofficial" target="_blank" rel="noopener noreferrer" class="magnetic-btn shrink-0 bg-sage text-espresso text-[10px] sm:text-xs font-bold uppercase tracking-wider px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full border border-leaf/20 hover:bg-leaf hover:text-linen">
         <span class="sm:hidden">Instagram ↗</span>
         <span class="hidden sm:inline">@nutrieatofficial</span>
       </a>
     </div>
 
-    <nav class="md:hidden max-w-xs mx-auto mt-2 bg-linen/95 backdrop-blur-md border border-cocoa/15 rounded-full px-4 py-1.5 flex items-center justify-around text-xs font-bold text-cocoa shadow-sm">
-      <a href="index.html" class="hover:text-leaf px-2 py-0.5">Home</a>
+    <!-- Mobile Navigation Pill -->
+    <nav class="md:hidden max-w-sm mx-auto mt-2 bg-linen/95 backdrop-blur-md border border-cocoa/15 rounded-full px-3.5 py-1.5 flex items-center justify-around text-[11px] font-bold text-cocoa shadow-sm">
+      <a href="index.html" class="hover:text-leaf px-1.5 py-0.5">Home</a>
       <span class="text-cocoa/25">•</span>
-      <a href="menu.html" class="hover:text-leaf px-2 py-0.5">Menu</a>
+      <a href="menu.html" class="hover:text-leaf px-1.5 py-0.5">Menu</a>
       <span class="text-cocoa/25">•</span>
-      <a href="plans.html" class="hover:text-leaf transition-colors">Combos & Plans</a>
+      <a href="plans.html" class="hover:text-leaf px-1.5 py-0.5">Combos & Plans</a>
       <span class="text-cocoa/25">•</span>
-      <a href="story.html" class="text-leaf px-2 py-0.5">Journey</a>
-      
+      <a href="story.html" class="text-leaf px-1.5 py-0.5">Journey</a>
     </nav>
   </header>
 
   <main class="pt-36 sm:pt-32 pb-20 px-6 max-w-5xl mx-auto">
-    
-    <!-- JOURNEY HERO HEADER -->
+
+    <!-- ========================================================= -->
+    <!-- JOURNEY HERO HEADER                                       -->
+    <!-- ========================================================= -->
     <div class="text-center max-w-2xl mx-auto mb-20 hero-intro">
       <div class="inline-flex items-center gap-2 bg-sage/60 border border-leaf/20 px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest text-leaf mb-4">
         Our Startup Story
@@ -113,23 +121,20 @@
     <!-- SCROLL-DRIVEN JOURNEY TIMELINE                            -->
     <!-- ========================================================= -->
     <section id="journey-timeline" class="relative mb-24">
-      
+
       <!-- Vertical Track Line (Left on mobile, Center on desktop) -->
       <div class="absolute left-5 md:left-1/2 top-0 bottom-0 w-1 bg-cocoa/10 -translate-x-1/2 rounded-full">
-        <!-- Animated Leaf-Green Progress Fill -->
         <div id="timeline-progress" class="w-full h-0 bg-leaf rounded-full"></div>
       </div>
 
       <div class="space-y-16 sm:space-y-24">
 
-        <!-- CHAPTER 01 -->
+        <!-- CHAPTER 01: The Spark -->
         <div class="journey-step relative grid md:grid-cols-2 gap-8 md:gap-14 items-center pl-14 md:pl-0">
-          <!-- Milestone Dot -->
           <div class="absolute left-5 md:left-1/2 top-6 md:top-1/2 -translate-x-1/2 md:-translate-y-1/2 w-10 h-10 rounded-full bg-leaf text-linen font-display font-bold text-sm flex items-center justify-center border-4 border-linen shadow-md z-10">
             01
           </div>
 
-          <!-- Left Text -->
           <div class="md:text-right md:pr-8 space-y-3">
             <span class="inline-block bg-parchment border border-cocoa/15 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full text-cocoa">
               Chapter 01 • The Spark
@@ -142,7 +147,6 @@
             </p>
           </div>
 
-          <!-- Right Visual Card -->
           <div class="md:pl-8">
             <div class="bg-parchment/90 border-2 border-cocoa/15 rounded-3xl p-6 shadow-sm rotate-1">
               <p class="font-script text-2xl text-leaf mb-2">"Why isn't clean protein fuel ₹80 instead of ₹350?"</p>
@@ -153,13 +157,12 @@
           </div>
         </div>
 
-        <!-- CHAPTER 02 -->
+        <!-- CHAPTER 02: Kitchen Trials -->
         <div class="journey-step relative grid md:grid-cols-2 gap-8 md:gap-14 items-center pl-14 md:pl-0">
           <div class="absolute left-5 md:left-1/2 top-6 md:top-1/2 -translate-x-1/2 md:-translate-y-1/2 w-10 h-10 rounded-full bg-leaf text-linen font-display font-bold text-sm flex items-center justify-center border-4 border-linen shadow-md z-10">
             02
           </div>
 
-          <!-- Left Visual Card (Order swaps on desktop for zig-zag flow) -->
           <div class="order-2 md:order-1 md:pr-8">
             <div class="bg-linen border-2 border-cocoa/15 rounded-3xl p-5 shadow-sm -rotate-1 flex items-center gap-4">
               <img src="assets/high_protein.png" alt="Recipe Testing" class="w-24 h-24 rounded-2xl object-cover shrink-0" />
@@ -173,7 +176,6 @@
             </div>
           </div>
 
-          <!-- Right Text -->
           <div class="order-1 md:order-2 md:pl-8 space-y-3">
             <span class="inline-block bg-sage/60 border border-leaf/20 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full text-espresso">
               Chapter 02 • Kitchen Trials
@@ -187,13 +189,12 @@
           </div>
         </div>
 
-        <!-- CHAPTER 03 -->
+        <!-- CHAPTER 03: Going Live -->
         <div class="journey-step relative grid md:grid-cols-2 gap-8 md:gap-14 items-center pl-14 md:pl-0">
           <div class="absolute left-5 md:left-1/2 top-6 md:top-1/2 -translate-x-1/2 md:-translate-y-1/2 w-10 h-10 rounded-full bg-leaf text-linen font-display font-bold text-sm flex items-center justify-center border-4 border-linen shadow-md z-10">
             03
           </div>
 
-          <!-- Left Text -->
           <div class="md:text-right md:pr-8 space-y-3">
             <span class="inline-block bg-kraft/50 border border-cocoa/15 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full text-cocoa">
               Chapter 03 • Going Live
@@ -206,7 +207,6 @@
             </p>
           </div>
 
-          <!-- Right Polaroid Photo (Your real crew/stall photo!) -->
           <div class="md:pl-8">
             <div class="bg-linen p-4 pb-5 rounded-3xl shadow-md rotate-2 border border-cocoa/15 max-w-xs">
               <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-sand/60 mb-3">
@@ -216,13 +216,13 @@
             </div>
           </div>
         </div>
+
         <!-- CHAPTER 04: Powering Up (Local Store Collab) -->
         <div class="journey-step relative grid md:grid-cols-2 gap-8 md:gap-14 items-center pl-14 md:pl-0">
           <div class="absolute left-5 md:left-1/2 top-6 md:top-1/2 -translate-x-1/2 md:-translate-y-1/2 w-10 h-10 rounded-full bg-leaf text-linen font-display font-bold text-sm flex items-center justify-center border-4 border-linen shadow-md z-10">
             04
           </div>
 
-          <!-- Left Visual Card -->
           <div class="order-2 md:order-1 md:pr-8">
             <div class="bg-linen border-2 border-leaf/35 rounded-3xl p-6 shadow-sm -rotate-1 space-y-2">
               <div class="inline-block bg-sage/60 text-leaf text-[10px] font-bold uppercase tracking-widest px-3 py-0.5 rounded-full">
@@ -235,7 +235,6 @@
             </div>
           </div>
 
-          <!-- Right Text -->
           <div class="order-1 md:order-2 md:pl-8 space-y-3">
             <span class="inline-block bg-sage/60 border border-leaf/20 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full text-espresso">
               Chapter 04 • Menu Expansion
@@ -248,38 +247,61 @@
             </p>
           </div>
         </div>
-
-        <!-- CHAPTER 05: What's Next -->
+        <!-- CHAPTER 05: First Event (Talentia at VESASC) -->
         <div class="journey-step relative grid md:grid-cols-2 gap-8 md:gap-14 items-center pl-14 md:pl-0">
           <div class="absolute left-5 md:left-1/2 top-6 md:top-1/2 -translate-x-1/2 md:-translate-y-1/2 w-10 h-10 rounded-full bg-leaf text-linen font-display font-bold text-sm flex items-center justify-center border-4 border-linen shadow-md z-10">
             05
           </div>
 
-          <!-- Left Text -->
           <div class="md:text-right md:pr-8 space-y-3">
-            <span class="inline-block bg-parchment border border-cocoa/15 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full text-cocoa">
-              Chapter 05 • What's Next
+            <span class="inline-block bg-kraft/50 border border-cocoa/15 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full text-cocoa">
+              Chapter 05 • First Event
             </span>
             <h2 class="font-display font-bold text-2xl sm:text-3xl text-cocoa">
-              Making Everyday Health A Habit
+              3 Days at Talentia, VESASC
             </h2>
             <p class="text-cocoa/85 font-semibold text-sm sm:text-base leading-relaxed">
-              We're just getting started. From stall fitness challenges to new high-protein drops, our goal is simple: make Nutrieat Mumbai's favorite morning ritual.
+              We stepped outside Sahyadri Ground for our very first big event—a 3-day run at <strong>Talentia</strong> in Vivekanand Education Society's College of Arts, Science and Commerce (VESASC). Seeing students line up for our oats bowls, sandwiches, and protein shakes across all three days was a huge milestone for the crew.
             </p>
           </div>
 
-          <!-- Right Visual Card -->
           <div class="md:pl-8">
-            <div class="bg-sage/45 border-2 border-leaf/25 rounded-3xl p-6 shadow-sm rotate-1 space-y-2">
+            <div class="bg-linen p-4 pb-5 rounded-3xl shadow-md rotate-2 border border-cocoa/15 max-w-xs">
+              <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-sand/60 mb-3">
+                <img src="assets/event1.jpeg" onerror="this.onerror=null; this.src='assets/stall.jpeg';" alt="Nutrieat at Talentia, VESASC" class="w-full h-full object-cover" />
+              </div>
+              <p class="font-script text-xl text-center text-cocoa">3 Days @ Talentia, VESASC</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- CHAPTER 06: What's Next -->
+        <div class="journey-step relative grid md:grid-cols-2 gap-8 md:gap-14 items-center pl-14 md:pl-0">
+          <div class="absolute left-5 md:left-1/2 top-6 md:top-1/2 -translate-x-1/2 md:-translate-y-1/2 w-10 h-10 rounded-full bg-leaf text-linen font-display font-bold text-sm flex items-center justify-center border-4 border-linen shadow-md z-10">
+            06
+          </div>
+
+          <div class="order-2 md:order-1 md:pr-8">
+            <div class="bg-sage/45 border-2 border-leaf/25 rounded-3xl p-6 shadow-sm -rotate-1 space-y-2">
               <div class="font-display font-bold text-lg text-leaf">Evolving With You</div>
               <p class="text-xs font-semibold text-cocoa/85 leading-relaxed">
                 Whether you're picking up after a morning run, ordering for the evening shift, or getting it delivered around Tilak Nagar—we're keeping clean protein fuel simple and honest.
               </p>
             </div>
           </div>
+
+          <div class="order-1 md:order-2 md:pl-8 space-y-3">
+            <span class="inline-block bg-parchment border border-cocoa/15 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full text-cocoa">
+              Chapter 06 • What's Next
+            </span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-cocoa">
+              Making Everyday Health A Habit
+            </h2>
+            <p class="text-cocoa/85 font-semibold text-sm sm:text-base leading-relaxed">
+              We're just getting started. From more pop-up events and stall fitness challenges to new high-protein drops, our goal is simple: make Nutrieat Mumbai's favorite morning ritual.
+            </p>
+          </div>
         </div>
-
-
 
       </div>
     </section>
@@ -304,7 +326,7 @@
         </p>
 
         <div class="pt-2 flex flex-wrap gap-3">
-          <a href="https://maps.google.com/?q=Sahyadri+Ground+Tilak+Nagar+Mumbai" target="_blank" class="bg-sage text-espresso font-bold text-sm px-6 py-3.5 rounded-full hover:bg-kraft transition-colors">
+          <a href="https://maps.google.com/?q=Sahyadri+Ground+Tilak+Nagar+Mumbai" target="_blank" rel="noopener noreferrer" class="bg-sage text-espresso font-bold text-sm px-6 py-3.5 rounded-full hover:bg-kraft transition-colors">
             Open in Google Maps ↗
           </a>
           <a href="menu.html" class="bg-linen/10 border border-linen/20 text-linen font-bold text-sm px-6 py-3.5 rounded-full hover:bg-linen/20 transition-colors">
@@ -318,10 +340,10 @@
         <div class="space-y-3 text-sm">
           <div class="flex justify-between border-b border-linen/10 pb-2">
             <span class="text-linen/75 font-semibold">Morning Fuel</span>
-            <span class="font-bold text-linen">7:00 AM – 12:00 AM</span>
+            <span class="font-bold text-linen">7:00 AM – 11:00 AM</span>
           </div>
           <div class="flex justify-between border-b border-linen/10 pb-2">
-            <span class="text-linen/75 font-semibold">Evening snacks</span>
+            <span class="text-linen/75 font-semibold">Evening Snacks</span>
             <span class="font-bold text-linen">6:00 PM – 10:00 PM</span>
           </div>
           <div class="flex justify-between border-b border-linen/10 pb-2">
@@ -330,36 +352,47 @@
           </div>
           <div class="flex justify-between">
             <span class="text-linen/75 font-semibold">Live Updates</span>
-            <a href="https://instagram.com/nutrieatofficial" target="_blank" class="font-bold text-sage hover:underline">@nutrieatofficial</a>
+            <a href="https://instagram.com/nutrieatofficial" target="_blank" rel="noopener noreferrer" class="font-bold text-sage hover:underline">@nutrieatofficial</a>
           </div>
         </div>
       </div>
     </section>
+    
 
   </main>
 
-  <!-- FOOTER -->
+  <!-- ========================================================= -->
+  <!-- FOOTER                                                    -->
+  <!-- ========================================================= -->
   <footer class="bg-espresso text-linen py-10 px-6 border-t border-linen/10">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-semibold text-linen/60">
       <div>© 2026 NUTRIEAT • EAT GOOD. FEEL GOOD.</div>
       <div class="flex gap-6">
         <a href="index.html" class="hover:text-kraft">Home</a>
-        <a href="menu.html" class="hover:text-kraft">Menu & Order</a>
-        <a href="story.html" class="hover:text-kraft">Our Journey</a>
+        <a href="menu.html" class="hover:text-kraft">Menu</a>
+        <a href="plans.html" class="hover:text-kraft">Combos & Plans</a>
+        <a href="story.html" class="hover:text-kraft">Journey</a>
       </div>
     </div>
   </footer>
 
+  <!-- ========================================================= -->
+  <!-- SCRIPTS                                                   -->
+  <!-- ========================================================= -->
   <script>
     gsap.registerPlugin(ScrollTrigger);
 
+    // ---------------------------------------------------------
     // 1. Hero Entrance
+    // ---------------------------------------------------------
     gsap.fromTo(".hero-intro",
       { y: 22, opacity: 0 },
       { y: 0, opacity: 1, duration: 0.6, ease: "power3.out", clearProps: "all" }
     );
 
+    // ---------------------------------------------------------
     // 2. Scroll-Scrubbed Vertical Timeline Progress Line
+    // ---------------------------------------------------------
     gsap.to("#timeline-progress", {
       height: "100%",
       ease: "none",
@@ -371,7 +404,9 @@
       }
     });
 
+    // ---------------------------------------------------------
     // 3. Reveal Each Journey Chapter as You Scroll
+    // ---------------------------------------------------------
     document.querySelectorAll(".journey-step").forEach((step) => {
       gsap.fromTo(step,
         { y: 35, opacity: 0 },
@@ -389,8 +424,9 @@
       );
     });
 
-    // 4. Live Stall Status (Morning Shift: 7:00 AM – 11:00 AM IST)
-       // 4. Live Stall Status (Morning: 7:00 AM – 11:00 AM | Evening: 6:00 PM – 10:00 PM IST)
+    // ---------------------------------------------------------
+    // 4. Live Stall Status (Morning: 7–11 AM | Evening: 6–10 PM IST)
+    // ---------------------------------------------------------
     function updateStallStatus() {
       const dot = document.getElementById('stall-status-dot');
       const text = document.getElementById('stall-status-text');

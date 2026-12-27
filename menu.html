@@ -4,20 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Menu & Order — Nutrieat</title>
-  <meta name="description" content="Fresh, nutritious, delicious oats bowls, sandwiches, and protein shakes starting at ₹50. Tilak Nagar, Sahyadri Ground, Mumbai." />
+  <meta name="description" content="Fresh, nutritious, delicious oats bowls, sandwiches, and protein shakes starting at ₹70. Tilak Nagar, Sahyadri Ground, Mumbai." />
   <meta property="og:title" content="Nutrieat — Eat Good. Feel Good." />
-  <meta property="og:description" content="Wholesome oats bowls, sandwiches & whey protein shakes by friends in our 20s. Visit us at Sahyadri Ground, Tilak Nagar (7 AM – 11 AM)." />
+  <meta property="og:description" content="Wholesome oats bowls, sandwiches & whey protein shakes by friends in our 20s. Visit us at Sahyadri Ground, Tilak Nagar (7 AM – 11 AM & 6 PM – 10 PM)." />
   <meta property="og:image" content="assets/logo1.png" />
   <meta property="og:type" content="website" />
   <link rel="icon" href="assets/logo1.png" type="image/png" />
 
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Patrick+Hand&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 
+  <!-- Tailwind CSS (Play CDN) & GSAP -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 
+  <!-- Tailwind Custom Theme -->
   <script>
     tailwind.config = {
       theme: {
@@ -58,7 +61,9 @@
 </head>
 <body class="font-sans linen-texture antialiased selection:bg-sage selection:text-espresso">
 
-  <!-- NAVBAR -->
+  <!-- ========================================================= -->
+  <!-- SHARED PILL NAVBAR                                        -->
+  <!-- ========================================================= -->
   <header class="fixed top-0 left-0 right-0 z-40 px-3 sm:px-6 py-3 sm:py-4">
     <div class="max-w-6xl mx-auto bg-linen/90 backdrop-blur-md border border-cocoa/15 rounded-full px-3.5 sm:px-7 py-2 sm:py-2.5 flex items-center justify-between gap-2 shadow-sm">
       <a href="index.html" class="flex items-center gap-2 sm:gap-2.5 group min-w-0">
@@ -69,33 +74,41 @@
         </div>
       </a>
 
+      <!-- Desktop Navigation -->
       <nav class="hidden md:flex items-center gap-8 text-sm font-bold text-cocoa/85">
         <a href="index.html" class="hover:text-leaf transition-colors">Home</a>
         <a href="menu.html" class="text-leaf underline decoration-2 underline-offset-4">Menu</a>
         <a href="plans.html" class="hover:text-leaf transition-colors">Combos & Plans</a>
-
         <a href="story.html" class="hover:text-leaf transition-colors">Journey</a>
       </nav>
 
-      <!-- Open Cart Button in Navbar -->
-      <button type="button" onclick="openCart()" class="magnetic-btn shrink-0 bg-leaf text-linen text-xs font-bold uppercase tracking-wider px-4 sm:px-5 py-2 sm:py-2.5 rounded-full hover:bg-espresso flex items-center gap-2 shadow-sm">
+      <!-- Open Cart Button -->
+      <button
+        id="nav-bag-btn"
+        type="button"
+        onclick="openCart()"
+        class="magnetic-btn shrink-0 bg-leaf text-linen text-xs font-bold uppercase tracking-wider px-4 sm:px-5 py-2 sm:py-2.5 rounded-full hover:bg-espresso flex items-center gap-2 shadow-sm"
+      >
         <span>Bag</span>
         <span id="nav-cart-count" class="bg-sage text-espresso font-display font-bold px-2 py-0.5 rounded-full text-xs">0</span>
       </button>
     </div>
 
-    <nav class="md:hidden max-w-xs mx-auto mt-2 bg-linen/95 backdrop-blur-md border border-cocoa/15 rounded-full px-4 py-1.5 flex items-center justify-around text-xs font-bold text-cocoa shadow-sm">
-      <a href="index.html" class="hover:text-leaf px-2 py-0.5">Home</a>
+    <!-- Mobile Navigation Pill -->
+    <nav class="md:hidden max-w-sm mx-auto mt-2 bg-linen/95 backdrop-blur-md border border-cocoa/15 rounded-full px-3.5 py-1.5 flex items-center justify-around text-[11px] font-bold text-cocoa shadow-sm">
+      <a href="index.html" class="hover:text-leaf px-1.5 py-0.5">Home</a>
       <span class="text-cocoa/25">•</span>
-      <a href="menu.html" class="text-leaf px-2 py-0.5">Menu</a>
+      <a href="menu.html" class="text-leaf px-1.5 py-0.5">Menu</a>
       <span class="text-cocoa/25">•</span>
-      <a href="plans.html" class="hover:text-leaf transition-colors">Combos & Plans</a>
+      <a href="plans.html" class="hover:text-leaf px-1.5 py-0.5">Combos & Plans</a>
       <span class="text-cocoa/25">•</span>
-      <a href="story.html" class="hover:text-leaf px-2 py-0.5">Journey</a>
+      <a href="story.html" class="hover:text-leaf px-1.5 py-0.5">Journey</a>
     </nav>
   </header>
 
-  <!-- MENU GRID -->
+  <!-- ========================================================= -->
+  <!-- MAIN MENU GRID                                            -->
+  <!-- ========================================================= -->
   <main class="pt-36 sm:pt-32 pb-32 px-6 max-w-6xl mx-auto">
     <div class="text-center max-w-2xl mx-auto mb-10 page-enter">
       <div class="inline-flex items-center gap-2 bg-sage/50 px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest text-leaf mb-3">
@@ -103,14 +116,14 @@
       </div>
       <h1 class="font-display font-bold text-4xl sm:text-6xl text-cocoa tracking-tight mb-3">OUR MENU & MACROS</h1>
       <p class="text-cocoa/85 font-semibold text-base">
-        Oats bowls, sandwiches, and high-protein shakes starting at ₹50—tap any item to view full macros, customize add-ons, and pre-order on WhatsApp.
+        Oats bowls, sandwiches, and high-protein shakes starting at ₹70—tap any item to view full macros, customize add-ons, and pre-order on WhatsApp.
       </p>
     </div>
 
     <!-- Category Filter Tabs -->
     <div class="flex flex-wrap items-center justify-center gap-2.5 mb-10 page-enter" id="category-tabs">
       <button type="button" onclick="filterMenu('all')" data-cat="all" class="cat-btn bg-leaf text-linen font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-sm transition-all">
-        All Items (8)
+        All Items (10)
       </button>
       <button type="button" onclick="filterMenu('oats')" data-cat="oats" class="cat-btn bg-parchment border border-cocoa/15 text-cocoa font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full hover:bg-sage/60 transition-all">
         Oats & Breakfast
@@ -127,7 +140,9 @@
     <div id="menu-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
   </main>
 
-  <!-- FLOATING BOTTOM CART BAR -->
+  <!-- ========================================================= -->
+  <!-- FLOATING BOTTOM CART BAR                                  -->
+  <!-- ========================================================= -->
   <div id="floating-cart-bar" class="fixed bottom-5 left-4 right-4 z-40 max-w-lg mx-auto hidden">
     <button type="button" onclick="openCart()" class="w-full bg-espresso text-linen rounded-full px-6 py-4 shadow-2xl border-2 border-sage/30 flex items-center justify-between hover:bg-leaf transition-colors">
       <div class="flex items-center gap-3">
@@ -144,7 +159,7 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- ELABORATED ITEM DETAIL MODAL                              -->
+  <!-- ITEM DETAIL & CUSTOMIZATION MODAL                         -->
   <!-- ========================================================= -->
   <div id="item-modal" class="fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div onclick="closeItemModal()" class="fixed inset-0 bg-espresso/65 backdrop-blur-sm"></div>
@@ -170,7 +185,7 @@
 
       <p id="modal-desc" class="text-cocoa/85 font-semibold text-sm sm:text-base mb-5"></p>
 
-      <!-- Ingredients / What's Inside -->
+      <!-- Ingredients List -->
       <div class="mb-6">
         <h3 class="text-xs font-bold uppercase tracking-wider text-cocoa/70 mb-2">What's Inside</h3>
         <div id="modal-ingredients" class="flex flex-wrap gap-2"></div>
@@ -205,7 +220,7 @@
         <div id="modal-addons" class="grid sm:grid-cols-2 gap-2.5"></div>
       </div>
 
-      <!-- Quantity + Add to Cart Bar -->
+      <!-- Quantity + Add to Bag Bar -->
       <div class="pt-4 border-t border-cocoa/15 flex items-center gap-3">
         <div class="flex items-center bg-parchment border border-cocoa/15 rounded-full px-2 py-1.5 shrink-0">
           <button type="button" onclick="changeModalQty(-1)" class="w-8 h-8 rounded-full font-display font-bold text-lg text-cocoa hover:bg-sand">−</button>
@@ -213,7 +228,11 @@
           <button type="button" onclick="changeModalQty(1)" class="w-8 h-8 rounded-full font-display font-bold text-lg text-cocoa hover:bg-sand">+</button>
         </div>
 
-        <button type="button" onclick="addCurrentItemToCart()" class="flex-1 bg-leaf text-linen font-display font-bold text-base py-3.5 px-5 rounded-full hover:bg-espresso transition-colors shadow-md flex items-center justify-between">
+        <button
+          type="button"
+          onclick="addCurrentItemToCart()"
+          class="flex-1 bg-leaf text-linen font-display font-bold text-base py-3.5 px-5 rounded-full hover:bg-espresso transition-colors shadow-md flex items-center justify-between"
+        >
           <span>Add to Bag</span>
           <span>₹<span id="modal-total-price">0</span></span>
         </button>
@@ -236,9 +255,10 @@
         <button type="button" onclick="closeCart()" class="bg-parchment hover:bg-sand text-cocoa w-9 h-9 rounded-full font-bold flex items-center justify-center border border-cocoa/15">✕</button>
       </div>
 
+      <!-- Cart Items List -->
       <div id="cart-items-container" class="flex-1 overflow-y-auto py-4 space-y-3"></div>
 
-    <!-- Checkout Summary & Order Mode Selector -->
+      <!-- Checkout Summary & Order Mode Selector -->
       <div id="cart-footer" class="border-t border-cocoa/15 pt-4 space-y-3 hidden">
         <!-- Combined Nutrition Pill -->
         <div class="flex justify-between text-xs font-bold text-leaf bg-sage/40 px-3.5 py-2 rounded-xl">
@@ -246,7 +266,7 @@
           <span><span id="cart-total-kcal">0</span> kcal • <span id="cart-total-protein">0</span>g Protein</span>
         </div>
 
-        <!-- 3-Way Order Mode Tabs: Dine-In / Pickup / Delivery -->
+        <!-- 3-Way Order Mode Tabs -->
         <div>
           <label class="block text-[11px] font-bold uppercase tracking-wider text-cocoa/70 mb-1.5">Order Type</label>
           <div class="grid grid-cols-3 gap-1.5 bg-parchment p-1 rounded-2xl border border-cocoa/15">
@@ -262,9 +282,8 @@
           </div>
         </div>
 
-        <!-- Dynamic Fields Based on Order Mode -->
+        <!-- Customer Detail Inputs -->
         <div class="space-y-2">
-          <!-- Name (Shown for Dine-In, Pickup & Delivery) -->
           <input
             type="text"
             id="cust-name"
@@ -273,7 +292,6 @@
             class="w-full bg-parchment/80 border border-cocoa/15 rounded-xl px-3.5 py-2 text-xs font-bold text-cocoa placeholder:text-cocoa/45 focus:outline-none focus:border-leaf"
           />
 
-          <!-- Phone Number (Shown for Pickup & Delivery) -->
           <input
             type="tel"
             id="cust-phone"
@@ -282,7 +300,6 @@
             class="w-full bg-parchment/80 border border-cocoa/15 rounded-xl px-3.5 py-2 text-xs font-bold text-cocoa placeholder:text-cocoa/45 focus:outline-none focus:border-leaf"
           />
 
-          <!-- Pickup Time (Shown ONLY for Pickup) -->
           <div id="pickup-time-row" class="flex items-center justify-between bg-parchment/80 px-3.5 py-2 rounded-xl border border-cocoa/15">
             <label for="cart-pickup" class="text-xs font-bold text-cocoa">Pickup Time:</label>
             <select id="cart-pickup" onchange="updateWhatsAppCheckoutLink()" class="bg-transparent text-xs font-bold text-leaf focus:outline-none cursor-pointer">
@@ -293,7 +310,6 @@
             </select>
           </div>
 
-          <!-- Delivery Address (Shown ONLY for Delivery) -->
           <textarea
             id="cust-address"
             rows="2"
@@ -314,6 +330,7 @@
           id="cart-whatsapp-btn"
           href="#"
           target="_blank"
+          rel="noopener noreferrer"
           onclick="return validateOrderBeforeWhatsApp(event)"
           class="w-full flex items-center justify-center gap-2 bg-leaf text-linen font-display font-bold text-base py-3.5 px-6 rounded-full hover:bg-espresso transition-colors shadow-lg"
         >
@@ -324,25 +341,31 @@
     </div>
   </div>
 
-  <!-- FOOTER -->
+  <!-- ========================================================= -->
+  <!-- FOOTER                                                    -->
+  <!-- ========================================================= -->
   <footer class="bg-espresso text-linen py-10 px-6">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-semibold text-linen/70">
       <div>© 2026 NUTRIEAT • EAT GOOD. FEEL GOOD.</div>
       <div class="flex gap-6">
         <a href="index.html" class="hover:text-kraft">Home</a>
-        <a href="menu.html" class="hover:text-kraft">Menu & Order</a>
-        <a href="story.html" class="hover:text-kraft">Our Journey</a>
+        <a href="menu.html" class="hover:text-kraft">Menu</a>
+        <a href="plans.html" class="hover:text-kraft">Combos & Plans</a>
+        <a href="story.html" class="hover:text-kraft">Journey</a>
       </div>
     </div>
   </footer>
 
+  <!-- ========================================================= -->
+  <!-- SCRIPTS                                                   -->
+  <!-- ========================================================= -->
   <script>
-    // REPLACE WITH YOUR STALL WHATSAPP NUMBER (91 + 10-digit mobile number)
+    // Stall WhatsApp number (91 + 10-digit mobile number)
     const STALL_WHATSAPP = "919324822170";
 
-    // UPDATED MENU DATA (Matches new Menu Poster + Milk/Water Whey Shakes; Refreshments excluded)
-    // Swap each `image` path below with your own image filename inside `assets/`
-    // UPDATED MENU DATA (Wired to your exact asset filenames in assets/)
+    // ---------------------------------------------------------
+    // 1. MENU & ADD-ON DATA (10 Items)
+    // ---------------------------------------------------------
     const MENU_ITEMS = [
       // --- OATS (3) ---
       {
@@ -510,21 +533,27 @@
         fallback: 'assets/high_protein.png'
       }
     ];
-   const ADDONS = [
+
+    const ADDONS = [
       { id: 'whey', name: '+1 Scoop Whey', price: 40, kcal: 120, protein: 24, carbs: 3, fats: 1 },
       { id: 'pb', name: 'Extra Peanut Butter', price: 15, kcal: 95, protein: 4, carbs: 3, fats: 8 },
       { id: 'nuts', name: 'Almonds & Cashews', price: 20, kcal: 85, protein: 3, carbs: 4, fats: 7 },
       { id: 'seeds', name: 'Chia & Pumpkin Seeds', price: 15, kcal: 65, protein: 3, carbs: 5, fats: 4 }
     ];
 
-    // STATE
+    // ---------------------------------------------------------
+    // 2. STATE
+    // ---------------------------------------------------------
     let currentCategory = 'all';
     let activeItem = null;
     let activeAddons = new Set();
     let activeQty = 1;
+    let orderMode = 'pickup'; // 'dinein' | 'pickup' | 'delivery'
     let cart = JSON.parse(localStorage.getItem('nutrieat_cart') || '[]');
 
-    // 1. FILTER & RENDER MENU CARDS
+    // ---------------------------------------------------------
+    // 3. FILTER & RENDER MENU CARDS
+    // ---------------------------------------------------------
     function filterMenu(category) {
       currentCategory = category;
 
@@ -545,54 +574,50 @@
         ? MENU_ITEMS
         : MENU_ITEMS.filter(item => item.category === currentCategory);
 
-      grid.innerHTML = filtered.map(item => `
-        <div onclick="openItemModal('${item.id}')" class="menu-card cursor-pointer bg-linen border-2 ${item.tag === 'Bestseller' || item.tag === '37g Protein Beast' ? 'border-leaf/40' : 'border-cocoa/15'} rounded-[2rem] p-5 shadow-sm flex flex-col justify-between relative hover:border-leaf transition-all">
-          ${item.tag ? `<div class="absolute -top-3 left-5 z-10 ${item.tag === '37g Protein Beast' || item.tag === 'Bestseller' ? 'bg-leaf text-linen' : 'bg-kraft text-espresso'} text-[10px] font-bold uppercase tracking-wider px-3 py-0.5 rounded-full shadow-sm">${item.tag}</div>` : ''}
-          
-          <div>
-            <!-- Full-Bleed Image Frame with Overlaid Macro Pill -->
-            <div class="relative h-52 w-full rounded-2xl overflow-hidden bg-parchment/70 mb-4">
-              <img 
-                src="${item.image}" 
-                onerror="this.onerror=null; this.src='${item.fallback}';"
-                alt="${item.name}" 
-                class="dish-img w-full h-full object-cover"
-              >
-              <span class="absolute bottom-2.5 right-2.5 bg-linen/95 backdrop-blur-sm border border-cocoa/15 text-cocoa font-bold text-[11px] px-3 py-1 rounded-xl shadow-sm leading-tight text-right">
-                ~${item.kcal} kcal • <strong>${item.protein}g P</strong>
-              </span>
+      grid.innerHTML = filtered.map(item => {
+        const isHighlight = item.tag === 'Bestseller' || item.tag.includes('Protein Beast');
+        return `
+          <div onclick="openItemModal('${item.id}')" class="menu-card cursor-pointer bg-linen border-2 ${isHighlight ? 'border-leaf/40' : 'border-cocoa/15'} rounded-[2rem] p-5 shadow-sm flex flex-col justify-between relative hover:border-leaf transition-all">
+            ${item.tag ? `<div class="absolute -top-3 left-5 z-10 -rotate-2 ${isHighlight ? 'bg-leaf text-linen' : 'bg-kraft text-espresso'} text-[10px] font-bold uppercase tracking-wider px-3 py-0.5 rounded-full shadow-sm">${item.tag}</div>` : ''}
+
+            <div>
+              <div class="relative h-52 w-full rounded-2xl overflow-hidden bg-parchment/70 mb-4">
+                <img
+                  src="${item.image}"
+                  onerror="this.onerror=null; this.src='${item.fallback}';"
+                  alt="${item.name}"
+                  class="dish-img w-full h-full object-cover"
+                >
+                <span class="absolute bottom-2.5 right-2.5 bg-linen/95 backdrop-blur-sm border border-cocoa/15 text-cocoa font-bold text-[11px] px-3 py-1 rounded-xl shadow-sm leading-tight text-right">
+                  ~${item.kcal} kcal • <strong>${item.protein}g P</strong>
+                </span>
+              </div>
+
+              <div class="flex items-start justify-between gap-3 mb-1.5">
+                <h2 class="font-display font-bold text-xl text-cocoa leading-snug">${item.name}</h2>
+                <span class="bg-sage text-espresso font-display font-bold text-lg px-3.5 py-0.5 rounded-full shrink-0">₹${item.price}</span>
+              </div>
+
+              <p class="text-cocoa/80 font-semibold text-xs leading-relaxed mb-4 line-clamp-2">${item.shortDesc}</p>
             </div>
 
-            <!-- Title & Price -->
-            <div class="flex items-start justify-between gap-3 mb-1.5">
-              <h2 class="font-display font-bold text-xl text-cocoa leading-snug">${item.name}</h2>
-              <span class="bg-sage text-espresso font-display font-bold text-lg px-3.5 py-0.5 rounded-full shrink-0">₹${item.price}</span>
+            <div class="pt-3 border-t border-cocoa/10 flex items-center justify-between text-xs font-bold">
+              <span class="text-cocoa/60">${item.carbs}g Carbs • ${item.fats}g Fats</span>
+              <span class="text-leaf hover:underline">Customize + Add →</span>
             </div>
-
-            <p class="text-cocoa/80 font-semibold text-xs leading-relaxed mb-4 line-clamp-2">${item.shortDesc}</p>
           </div>
-
-          <!-- Bottom Action Strip -->
-          <div class="pt-3 border-t border-cocoa/10 flex items-center justify-between text-xs font-bold">
-            <span class="text-cocoa/60">${item.carbs}g Carbs • ${item.fats}g Fats</span>
-            <span class="text-leaf hover:underline">Customize + Add →</span>
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
 
       gsap.fromTo(".menu-card",
         { y: 18, opacity: 0 },
         { y: 0, opacity: 1, duration: 0.4, stagger: 0.05, ease: "power3.out", clearProps: "all" }
       );
     }
-    // Auto-open the cart drawer when arriving from plans.html Bag button
-    if (new URLSearchParams(window.location.search).get('openCart') === '1') {
-      openCart();
-      // Clean the URL so refreshing the page won't force the bag open again
-      window.history.replaceState({}, document.title, window.location.pathname);
-    }
 
-    // 2. ELABORATED ITEM MODAL LOGIC
+    // ---------------------------------------------------------
+    // 4. ITEM DETAIL MODAL LOGIC
+    // ---------------------------------------------------------
     function openItemModal(itemId) {
       activeItem = MENU_ITEMS.find(i => i.id === itemId);
       if (!activeItem) return;
@@ -681,19 +706,24 @@
         }
       });
 
-      document.getElementById('modal-kcal').textContent = kcal;
-      document.getElementById('modal-protein').textContent = protein;
-      document.getElementById('modal-carbs').textContent = carbs;
-      document.getElementById('modal-fats').textContent = fats;
+      document.getElementById('modal-kcal').textContent = Math.round(kcal);
+      document.getElementById('modal-protein').textContent = Number(protein.toFixed(1));
+      document.getElementById('modal-carbs').textContent = Number(carbs.toFixed(1));
+      document.getElementById('modal-fats').textContent = Number(fats.toFixed(1));
       document.getElementById('modal-qty').textContent = activeQty;
       document.getElementById('modal-total-price').textContent = unitPrice * activeQty;
     }
 
-    // 3. CART MANAGEMENT & MULTI-ITEM WHATSAPP CHECKOUT
+    // ---------------------------------------------------------
+    // 5. CART MANAGEMENT & WHATSAPP CHECKOUT
+    // ---------------------------------------------------------
     function addCurrentItemToCart() {
       if (!activeItem) return;
 
-      const selectedAddonObjs = Array.from(activeAddons).map(id => ADDONS.find(a => a.id === id));
+      const selectedAddonObjs = Array.from(activeAddons)
+        .map(id => ADDONS.find(a => a.id === id))
+        .filter(Boolean);
+
       const unitPrice = activeItem.price + selectedAddonObjs.reduce((s, a) => s + a.price, 0);
       const unitKcal = activeItem.kcal + selectedAddonObjs.reduce((s, a) => s + a.kcal, 0);
       const unitProtein = activeItem.protein + selectedAddonObjs.reduce((s, a) => s + a.protein, 0);
@@ -723,10 +753,11 @@
 
       const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
       const grandTotal = cart.reduce((sum, i) => sum + i.unitPrice * i.qty, 0);
-      const totalKcal = cart.reduce((sum, i) => sum + i.unitKcal * i.qty, 0);
-      const totalProtein = cart.reduce((sum, i) => sum + i.unitProtein * i.qty, 0);
+      const totalKcal = Math.round(cart.reduce((sum, i) => sum + i.unitKcal * i.qty, 0));
+      const totalProtein = Number(cart.reduce((sum, i) => sum + i.unitProtein * i.qty, 0).toFixed(1));
 
       document.getElementById('nav-cart-count').textContent = totalItems;
+
       const floatBar = document.getElementById('floating-cart-bar');
       if (totalItems > 0) {
         floatBar.classList.remove('hidden');
@@ -762,7 +793,7 @@
           <div>
             <div class="font-display font-bold text-sm text-cocoa">${item.qty}× ${item.name}</div>
             ${item.addons.length > 0 ? `<div class="text-[11px] font-bold text-leaf mt-0.5">+ ${item.addons.join(', ')}</div>` : ''}
-            <div class="text-[11px] font-semibold text-cocoa/70 mt-1">~${item.unitKcal * item.qty} kcal • ${item.unitProtein * item.qty}g Protein</div>
+            <div class="text-[11px] font-semibold text-cocoa/70 mt-1">~${Math.round(item.unitKcal * item.qty)} kcal • ${Number((item.unitProtein * item.qty).toFixed(1))}g Protein</div>
           </div>
           <div class="text-right shrink-0">
             <div class="font-display font-bold text-base text-espresso">₹${item.unitPrice * item.qty}</div>
@@ -774,12 +805,9 @@
       updateWhatsAppCheckoutLink();
     }
 
-    let orderMode = 'pickup'; // Default mode: 'dinein' | 'pickup' | 'delivery'
-
     function setOrderMode(mode) {
       orderMode = mode;
 
-      // Update active pill styling
       document.querySelectorAll('.mode-btn').forEach(btn => {
         if (btn.dataset.mode === mode) {
           btn.className = 'mode-btn py-2 rounded-xl text-xs font-bold bg-leaf text-linen shadow-sm transition-all';
@@ -803,7 +831,7 @@
         pickupRow.classList.remove('hidden');
         addressInput.classList.add('hidden');
         payableLabel.textContent = 'Total Payable at Stall';
-      } else if (mode === 'delivery') {
+      } else {
         phoneInput.classList.remove('hidden');
         pickupRow.classList.add('hidden');
         addressInput.classList.remove('hidden');
@@ -852,7 +880,7 @@
       const address = document.getElementById('cust-address').value.trim();
 
       const grandTotal = cart.reduce((sum, i) => sum + i.unitPrice * i.qty, 0);
-      const totalProtein = cart.reduce((sum, i) => sum + i.unitProtein * i.qty, 0);
+      const totalProtein = Number(cart.reduce((sum, i) => sum + i.unitProtein * i.qty, 0).toFixed(1));
 
       const lines = cart.map((item, idx) => {
         const addonStr = item.addons.length > 0 ? ` (+ ${item.addons.join(', ')})` : '';
@@ -861,21 +889,11 @@
 
       let orderDetails = '';
       if (orderMode === 'dinein') {
-        orderDetails =
-          `• Order Type: *Dine-In (At Stall)*\n` +
-          `• Name: ${name}`;
+        orderDetails = `• Order Type: *Dine-In (At Stall)*\n• Name: ${name}`;
       } else if (orderMode === 'pickup') {
-        orderDetails =
-          `• Order Type: *Stall Pickup*\n` +
-          `• Name: ${name}\n` +
-          `• Phone: ${phone}\n` +
-          `• Pickup Time: *${pickup}*`;
+        orderDetails = `• Order Type: *Stall Pickup*\n• Name: ${name}\n• Phone: ${phone}\n• Pickup Time: *${pickup}*`;
       } else {
-        orderDetails =
-          `• Order Type: *Home Delivery*\n` +
-          `• Name: ${name}\n` +
-          `• Phone: ${phone}\n` +
-          `• Address: ${address}`;
+        orderDetails = `• Order Type: *Home Delivery*\n• Name: ${name}\n• Phone: ${phone}\n• Address: ${address}`;
       }
 
       const message =
@@ -887,6 +905,7 @@
 
       document.getElementById('cart-whatsapp-btn').href = `https://wa.me/${STALL_WHATSAPP}?text=${encodeURIComponent(message)}`;
     }
+
     function openCart() {
       const drawer = document.getElementById('cart-drawer');
       drawer.classList.remove('hidden');
@@ -906,9 +925,17 @@
       });
     }
 
-    // Initialize Page
+    // ---------------------------------------------------------
+    // 6. INITIALIZE PAGE
+    // ---------------------------------------------------------
     renderMenuGrid();
     saveAndRenderCart();
+
+    if (new URLSearchParams(window.location.search).get('openCart') === '1') {
+      openCart();
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+
     gsap.fromTo(".page-enter",
       { y: 18, opacity: 0 },
       { y: 0, opacity: 1, duration: 0.5, ease: "power3.out", clearProps: "all" }

@@ -4,16 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Combos & Subscriptions — Nutrieat</title>
-  <meta name="description" content="Save more with Nutrieat Special Combo Offers and 15- or 30-day daily meal subscriptions in Tilak Nagar, Mumbai." />
+  <meta name="description" content="Save more with Nutrieat Special Combo Offers and 15-, 30-, or 45-day daily meal subscriptions in Tilak Nagar, Mumbai." />
   <link rel="icon" href="assets/logo1.png" type="image/png" />
 
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Patrick+Hand&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 
+  <!-- Tailwind CSS (Play CDN) & GSAP -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 
+  <!-- Tailwind Custom Theme -->
   <script>
     tailwind.config = {
       theme: {
@@ -52,7 +55,9 @@
 </head>
 <body class="font-sans linen-texture antialiased selection:bg-sage selection:text-espresso">
 
-  <!-- SHARED NAVBAR -->
+  <!-- ========================================================= -->
+  <!-- SHARED PILL NAVBAR                                        -->
+  <!-- ========================================================= -->
   <header class="fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 py-3 sm:py-4">
     <div class="max-w-6xl mx-auto bg-linen/90 backdrop-blur-md border border-cocoa/15 rounded-full px-3.5 sm:px-7 py-2 sm:py-2.5 flex items-center justify-between gap-2 shadow-sm">
       <a href="index.html" class="flex items-center gap-2 sm:gap-2.5 group min-w-0">
@@ -63,21 +68,22 @@
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-7 text-sm font-bold text-cocoa/85">
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-bold text-cocoa/85">
         <a href="index.html" class="hover:text-leaf transition-colors">Home</a>
-        <a href="menu.html" class="hover:text-leaf transition-colors">Menu & Order</a>
+        <a href="menu.html" class="hover:text-leaf transition-colors">Menu</a>
         <a href="plans.html" class="text-leaf underline decoration-2 underline-offset-4">Combos & Plans</a>
-        <a href="story.html" class="hover:text-leaf transition-colors">Our Journey</a>
+        <a href="story.html" class="hover:text-leaf transition-colors">Journey</a>
       </nav>
 
-      <!-- Navbar Bag button -->
-<a href="menu.html?openCart=1" class="magnetic-btn shrink-0 bg-leaf text-linen text-xs font-bold uppercase tracking-wider px-4 sm:px-5 py-2 sm:py-2.5 rounded-full hover:bg-espresso flex items-center gap-2 shadow-sm">
-  <span>Bag</span>
-  <span id="nav-cart-count" class="bg-sage text-espresso font-display font-bold px-2 py-0.5 rounded-full text-xs">0</span>
-</a>
-
+      <!-- Navbar Bag Button (Opens cart directly on menu.html) -->
+      <a href="menu.html?openCart=1" class="magnetic-btn shrink-0 bg-leaf text-linen text-xs font-bold uppercase tracking-wider px-4 sm:px-5 py-2 sm:py-2.5 rounded-full hover:bg-espresso flex items-center gap-2 shadow-sm">
+        <span>Bag</span>
+        <span id="nav-cart-count" class="bg-sage text-espresso font-display font-bold px-2 py-0.5 rounded-full text-xs">0</span>
+      </a>
     </div>
 
+    <!-- Mobile Navigation Pill -->
     <nav class="md:hidden max-w-sm mx-auto mt-2 bg-linen/95 backdrop-blur-md border border-cocoa/15 rounded-full px-3.5 py-1.5 flex items-center justify-around text-[11px] font-bold text-cocoa shadow-sm">
       <a href="index.html" class="hover:text-leaf px-1.5 py-0.5">Home</a>
       <span class="text-cocoa/25">•</span>
@@ -91,7 +97,9 @@
 
   <main class="pt-36 sm:pt-32 pb-24 px-5 sm:px-6 max-w-6xl mx-auto">
 
-    <!-- PAGE HERO -->
+    <!-- ========================================================= -->
+    <!-- PAGE HERO                                                 -->
+    <!-- ========================================================= -->
     <div class="text-center max-w-2xl mx-auto mb-12 page-enter">
       <div class="inline-flex items-center gap-2 bg-promoRed/10 border border-promoRed/25 px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest text-promoRed mb-3">
         Eat Daily • Save More
@@ -100,12 +108,12 @@
         COMBOS & <span class="text-leaf">SUBSCRIPTIONS</span>
       </h1>
       <p class="text-cocoa/85 font-semibold text-base">
-        Pair your favorite bowls, sandwiches & shakes for instant savings—or lock in a 15- or 30-day daily habit and save up to ₹1,501.
+        Pair your favorite bowls, sandwiches & shakes for instant savings—or lock in a 15-, 30-, or 45-day daily habit and save up to ₹1,404.
       </p>
     </div>
 
     <!-- ========================================================= -->
-    <!-- SECTION 1: 15- & 30-DAY SUBSCRIPTION PLANS                -->
+    <!-- SECTION 1: PREDEFINED SUBSCRIPTION PLANS (4–12% OFF)      -->
     <!-- ========================================================= -->
     <section class="mb-20 page-enter">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
@@ -114,13 +122,16 @@
           <h2 class="font-display font-bold text-3xl sm:text-4xl text-cocoa">Subscription Plans</h2>
         </div>
 
-        <!-- 15 Days / 30 Days Toggle -->
+        <!-- 15 / 30 / 45 Days Toggle -->
         <div class="inline-flex bg-parchment border border-cocoa/15 rounded-full p-1 self-start sm:self-auto">
-          <button type="button" onclick="setPlanDuration(15)" data-dur="15" class="dur-btn px-5 py-2 rounded-full text-xs font-bold text-cocoa transition-all">
-            15 Days
+          <button type="button" onclick="setPlanDuration(15)" data-dur="15" class="dur-btn px-4 py-2 rounded-full text-xs font-bold text-cocoa transition-all">
+            15 Days • 4% Off
           </button>
-          <button type="button" onclick="setPlanDuration(30)" data-dur="30" class="dur-btn px-5 py-2 rounded-full text-xs font-bold bg-leaf text-linen shadow-sm transition-all">
-            30 Days (Best Value)
+          <button type="button" onclick="setPlanDuration(30)" data-dur="30" class="dur-btn px-4 py-2 rounded-full text-xs font-bold bg-leaf text-linen shadow-sm transition-all">
+            30 Days • 8% Off
+          </button>
+          <button type="button" onclick="setPlanDuration(45)" data-dur="45" class="dur-btn px-4 py-2 rounded-full text-xs font-bold text-cocoa transition-all">
+            45 Days • 12% Off
           </button>
         </div>
       </div>
@@ -131,7 +142,7 @@
     <!-- ========================================================= -->
     <!-- SECTION 2: SPECIAL COMBO OFFERS                           -->
     <!-- ========================================================= -->
-    <section class="page-enter">
+    <section class="mb-20 page-enter">
       <div class="mb-8">
         <span class="text-xs font-bold uppercase tracking-widest text-promoRed">Instant Pairings</span>
         <h2 class="font-display font-bold text-3xl sm:text-4xl text-cocoa">Special Combo Offers</h2>
@@ -139,17 +150,18 @@
 
       <div id="combos-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </section>
+
     <!-- ========================================================= -->
-    <!-- CUSTOM SUBSCRIPTION BUILDER (15 / 30 / 45 DAYS | 9–11% OFF) -->
+    <!-- SECTION 3: CUSTOM SUBSCRIPTION BUILDER (4–12% OFF)        -->
     <!-- ========================================================= -->
-    <section id="custom-builder" class="mb-20 page-enter">
+    <section id="custom-builder" class="mb-10 page-enter">
       <div class="bg-linen border-2 border-leaf/35 rounded-[2.5rem] p-6 sm:p-8 shadow-sm">
-        
+
         <!-- Header + Duration Toggle -->
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
           <div>
             <span class="inline-block bg-sage/60 text-leaf text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-2">
-              Build Your Own Plan • 9–11% Off
+              Build Your Own Plan • 4–12% Off
             </span>
             <h2 class="font-display font-bold text-3xl sm:text-4xl text-cocoa">Customize Your Subscription</h2>
             <p class="text-xs sm:text-sm font-semibold text-cocoa/80 mt-1">
@@ -160,20 +172,20 @@
           <!-- 15 / 30 / 45 Days Toggle -->
           <div class="inline-flex bg-parchment border border-cocoa/15 rounded-full p-1 self-start md:self-auto">
             <button type="button" onclick="setCustomDuration(15)" data-cdur="15" class="cdur-btn px-4 py-2 rounded-full text-xs font-bold text-cocoa transition-all">
-              15 Days • 9% Off
+              15 Days • 4% Off
             </button>
             <button type="button" onclick="setCustomDuration(30)" data-cdur="30" class="cdur-btn px-4 py-2 rounded-full text-xs font-bold bg-leaf text-linen shadow-sm transition-all">
-              30 Days • 10% Off
+              30 Days • 8% Off
             </button>
             <button type="button" onclick="setCustomDuration(45)" data-cdur="45" class="cdur-btn px-4 py-2 rounded-full text-xs font-bold text-cocoa transition-all">
-              45 Days • 11% Off
+              45 Days • 12% Off
             </button>
           </div>
         </div>
 
         <!-- Builder Grid: Item Picker (Left) + Live Summary (Right) -->
         <div class="grid lg:grid-cols-12 gap-6 items-start">
-          
+
           <!-- Left: All 10 Menu Items with +/- Counters -->
           <div id="custom-items-list" class="lg:col-span-7 grid sm:grid-cols-2 gap-3"></div>
 
@@ -182,7 +194,7 @@
             <div class="flex items-center justify-between border-b border-cocoa/10 pb-3">
               <h3 class="font-display font-bold text-xl text-cocoa">Your Daily Plan</h3>
               <span id="custom-badge" class="bg-promoRed text-linen text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
-                10% Off
+                8% Off
               </span>
             </div>
 
@@ -214,7 +226,7 @@
                 <span class="line-through">₹<span id="custom-regular-total">0</span></span>
               </div>
               <div class="flex justify-between text-promoRed">
-                <span>Subscription Savings (<span id="custom-disc-label">10</span>%)</span>
+                <span>Subscription Savings (<span id="custom-disc-label">8</span>%)</span>
                 <span>−₹<span id="custom-savings">0</span></span>
               </div>
             </div>
@@ -225,7 +237,7 @@
               <span class="font-display font-bold text-3xl text-espresso">₹<span id="custom-final-total">0</span></span>
             </div>
 
-            <!-- Customer Name + Delivery/Pickup Note -->
+            <!-- Customer Name -->
             <input
               type="text"
               id="custom-sub-name"
@@ -238,6 +250,7 @@
               id="custom-whatsapp-btn"
               href="#"
               target="_blank"
+              rel="noopener noreferrer"
               onclick="return validateCustomSub(event)"
               class="w-full flex items-center justify-center gap-2 bg-leaf text-linen font-display font-bold text-base py-3.5 px-6 rounded-full hover:bg-espresso transition-colors shadow-md opacity-50 pointer-events-none"
             >
@@ -251,9 +264,12 @@
 
   </main>
 
-  <!-- Floating Bag Bar -->
-<div id="floating-cart-bar" class="fixed bottom-5 left-4 right-4 z-40 max-w-lg mx-auto hidden">
-  <a href="menu.html?openCart=1" class="w-full bg-espresso text-linen rounded-full px-6 py-4 shadow-2xl border-2 border-sage/30 flex items-center justify-between hover:bg-leaf transition-colors">  <div class="flex items-center gap-3">
+  <!-- ========================================================= -->
+  <!-- FLOATING BAG BAR (Opens cart directly on menu.html)       -->
+  <!-- ========================================================= -->
+  <div id="floating-cart-bar" class="fixed bottom-5 left-4 right-4 z-40 max-w-lg mx-auto hidden">
+    <a href="menu.html?openCart=1" class="w-full bg-espresso text-linen rounded-full px-6 py-4 shadow-2xl border-2 border-sage/30 flex items-center justify-between hover:bg-leaf transition-colors">
+      <div class="flex items-center gap-3">
         <span id="float-count" class="bg-sage text-espresso font-display font-bold w-8 h-8 rounded-full flex items-center justify-center text-sm">0</span>
         <div class="text-left leading-tight">
           <span class="font-display font-bold text-base block">Open Order Bag</span>
@@ -266,68 +282,76 @@
     </a>
   </div>
 
-  <!-- FOOTER -->
+  <!-- ========================================================= -->
+  <!-- FOOTER                                                    -->
+  <!-- ========================================================= -->
   <footer class="bg-espresso text-linen py-10 px-6">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-semibold text-linen/70">
       <div>© 2026 NUTRIEAT • TILAK NAGAR, SAHYADRI GROUND, MUMBAI</div>
       <div class="flex gap-6">
         <a href="index.html" class="hover:text-kraft">Home</a>
-        <a href="menu.html" class="hover:text-kraft">Menu & Order</a>
+        <a href="menu.html" class="hover:text-kraft">Menu</a>
         <a href="plans.html" class="hover:text-kraft">Combos & Plans</a>
-        <a href="story.html" class="hover:text-kraft">Our Journey</a>
+        <a href="story.html" class="hover:text-kraft">Journey</a>
       </div>
     </div>
   </footer>
 
+  <!-- ========================================================= -->
+  <!-- SCRIPTS                                                   -->
+  <!-- ========================================================= -->
   <script>
-    // REPLACE WITH YOUR STALL WHATSAPP NUMBER
+    // Stall WhatsApp number (91 + 10-digit mobile number)
     const STALL_WHATSAPP = "919324822170";
 
+    // Shared discount ladder (used by both predefined & custom subscriptions)
+    const DURATION_DISCOUNTS = {
+      15: 4,   // 4% off for 15 days
+      30: 8,   // 8% off for 30 days
+      45: 12   // 12% off for 45 days
+    };
+
+    // ---------------------------------------------------------
+    // 1. DATA: SUBSCRIPTIONS, COMBOS & CUSTOM MENU
+    // ---------------------------------------------------------
     const SUBSCRIPTION_PLANS = [
       {
         id: 'starter-daily-habit',
         name: 'STARTER DAILY HABIT',
         dailyItem: 'Creamy Whey Protein Shake Daily',
+        dailyPrice: 110,
         meta: '234 kcal • 24.6g Protein • Pause Buffer',
-        badge: 'Save Up To ₹551 (16.7%)',
         image: 'assets/whey+milk.png',
-        fallback: 'assets/high_protein.png',
-        d15: { price: 1449, oldPrice: 1650 },
-        d30: { price: 2749, oldPrice: 3300 }
+        fallback: 'assets/high_protein.png'
       },
       {
         id: 'fit-combo-plan',
         name: 'FIT COMBO PLAN',
         dailyItem: 'Banana Peanut Butter Sandwich + Nutrieat Oats Smoothie Daily',
+        dailyPrice: 180,
         meta: '868 kcal • 31g Protein • Daily Fuel',
-        badge: '★ Most Popular • Save ₹1,101',
         highlight: true,
+        popularLabel: '★ Most Popular • ',
         image: 'assets/peanutbutter+smoothie.png',
-        fallback: 'assets/peanut_butter.png',
-        d15: { price: 2299, oldPrice: 2700 },
-        d30: { price: 4299, oldPrice: 5400 }
+        fallback: 'assets/peanut_butter.png'
       },
       {
         id: 'transformation-pro',
         name: 'TRANSFORMATION PRO',
         dailyItem: 'Nutrieat Classic Protein Bowl + Creamy Whey Protein Shake Daily',
+        dailyPrice: 210,
         meta: '2 Meals / Day • 45.6g Daily Protein',
-        badge: '2 Meals / Day • Save ₹1,301',
         image: 'assets/creamywhey+classoats.png',
-        fallback: 'assets/high_protein.png',
-        d15: { price: 2699, oldPrice: 3150 },
-        d30: { price: 4999, oldPrice: 6300 }
+        fallback: 'assets/high_protein.png'
       },
       {
         id: 'bulk-gains-pro',
         name: 'BULK & GAINS PRO',
         dailyItem: 'Whey Protein Oats Bowl + Creamy Whey Protein Shake Daily',
+        dailyPrice: 260,
         meta: '853 kcal • 59.6g Daily Protein • High Protein',
-        badge: 'Max Gains • Save ₹1,501',
         image: 'assets/whey_oats+creamy_whey.png',
-        fallback: 'assets/high_protein.png',
-        d15: { price: 3299, oldPrice: 3900 },
-        d30: { price: 6299, oldPrice: 7800 }
+        fallback: 'assets/high_protein.png'
       }
     ];
 
@@ -410,35 +434,62 @@
       }
     ];
 
-    let selectedDuration = 30;
+    const CUSTOM_MENU_ITEMS = [
+      { id: 'basic-oats-bowl', name: 'Basic Oats Bowl', price: 80, kcal: 363, protein: 13 },
+      { id: 'classic-protein-bowl', name: 'Classic Protein Bowl', price: 100, kcal: 449, protein: 21 },
+      { id: 'whey-protein-oats-bowl', name: 'Whey Protein Oats Bowl', price: 150, kcal: 619, protein: 35 },
+      { id: 'banana-pb-sandwich', name: 'Banana PB Sandwich', price: 70, kcal: 398, protein: 11 },
+      { id: 'rice-cake-sandwich', name: 'Rice Cake Sandwich', price: 70, kcal: 224, protein: 9 },
+      { id: 'high-protein-smoothie', name: 'High Protein Smoothie', price: 150, kcal: 621, protein: 36 },
+      { id: 'chocolate-oats-smoothie', name: 'Chocolate Oats Smoothie', price: 120, kcal: 498, protein: 23 },
+      { id: 'oats-smoothie', name: 'Oats Smoothie', price: 110, kcal: 470, protein: 20 },
+      { id: 'creamy-whey-shake', name: 'Creamy Whey Shake', price: 110, kcal: 234.3, protein: 24.6 },
+      { id: 'hydro-whey-shake', name: 'Hydro Whey Shake', price: 90, kcal: 76, protein: 15.3 }
+    ];
 
+    // ---------------------------------------------------------
+    // 2. STATE
+    // ---------------------------------------------------------
+    let selectedDuration = 30;
+    let customDuration = 30;
+    const customQty = {};
+
+    // ---------------------------------------------------------
+    // 3. PREDEFINED SUBSCRIPTION PLANS
+    // ---------------------------------------------------------
     function setPlanDuration(days) {
       selectedDuration = days;
       document.querySelectorAll('.dur-btn').forEach(btn => {
         if (Number(btn.dataset.dur) === days) {
-          btn.className = 'dur-btn px-5 py-2 rounded-full text-xs font-bold bg-leaf text-linen shadow-sm transition-all';
+          btn.className = 'dur-btn px-4 py-2 rounded-full text-xs font-bold bg-leaf text-linen shadow-sm transition-all';
         } else {
-          btn.className = 'dur-btn px-5 py-2 rounded-full text-xs font-bold text-cocoa transition-all';
+          btn.className = 'dur-btn px-4 py-2 rounded-full text-xs font-bold text-cocoa transition-all';
         }
       });
       renderPlans();
     }
 
-       function renderPlans() {
+    function renderPlans() {
       const grid = document.getElementById('plans-grid');
+      const discountPct = DURATION_DISCOUNTS[selectedDuration];
+
       grid.innerHTML = SUBSCRIPTION_PLANS.map(plan => {
-        const tier = selectedDuration === 15 ? plan.d15 : plan.d30;
+        const oldPrice = plan.dailyPrice * selectedDuration;
+        const savings = Math.round(oldPrice * (discountPct / 100));
+        const price = oldPrice - savings;
+        const badgeText = `${plan.popularLabel || ''}Save ₹${savings.toLocaleString('en-IN')} (${discountPct}%)`;
+
         const msg = encodeURIComponent(
-          `Hey Nutrieat! 👋 I'd like to subscribe to the *${plan.name}* (${selectedDuration} Days — ₹${tier.price}).\nDaily items: ${plan.dailyItem}\nPlease share payment & start details!`
+          `Hey Nutrieat! 👋 I'd like to subscribe to the *${plan.name}* (${selectedDuration} Days — ₹${price.toLocaleString('en-IN')}, ${discountPct}% Off).\nDaily items: ${plan.dailyItem}\nRegular Total: ₹${oldPrice.toLocaleString('en-IN')}\nSavings: ₹${savings.toLocaleString('en-IN')}\nPlease share payment & start details!`
         );
+
         return `
           <div class="bg-linen border-2 ${plan.highlight ? 'border-leaf/50' : 'border-cocoa/15'} rounded-[2rem] p-5 sm:p-6 shadow-sm flex flex-col justify-between relative">
-            <div class="absolute -top-3 left-5 z-10 ${plan.highlight ? 'bg-promoRed text-linen' : 'bg-sage text-espresso'} text-[10px] font-bold uppercase tracking-wider px-3 py-0.5 rounded-full shadow-sm">
-              ${plan.badge}
+            <div class="absolute -top-3 left-5 z-10 -rotate-2 ${plan.highlight ? 'bg-promoRed text-linen' : 'bg-sage text-espresso'} text-[10px] font-bold uppercase tracking-wider px-3 py-0.5 rounded-full shadow-sm">
+              ${badgeText}
             </div>
 
             <div>
-              <!-- Bigger Full-Width Subscription Image -->
               <div class="w-full h-52 sm:h-60 rounded-2xl overflow-hidden bg-parchment mb-4 mt-1 border border-cocoa/10">
                 <img
                   src="${plan.image}"
@@ -459,11 +510,11 @@
               <div>
                 <span class="text-[10px] font-bold uppercase tracking-wider text-cocoa/60 block">${selectedDuration} Days Plan</span>
                 <div class="flex items-baseline gap-2">
-                  <span class="font-display font-bold text-2xl text-espresso">₹${tier.price.toLocaleString('en-IN')}</span>
-                  <span class="text-xs font-bold text-cocoa/45 line-through">₹${tier.oldPrice.toLocaleString('en-IN')}</span>
+                  <span class="font-display font-bold text-2xl text-espresso">₹${price.toLocaleString('en-IN')}</span>
+                  <span class="text-xs font-bold text-cocoa/45 line-through">₹${oldPrice.toLocaleString('en-IN')}</span>
                 </div>
               </div>
-              <a href="https://wa.me/${STALL_WHATSAPP}?text=${msg}" target="_blank" class="bg-leaf text-linen font-display font-bold text-sm px-6 py-3 rounded-full hover:bg-espresso transition-colors shadow-sm shrink-0">
+              <a href="https://wa.me/${STALL_WHATSAPP}?text=${msg}" target="_blank" rel="noopener noreferrer" class="bg-leaf text-linen font-display font-bold text-sm px-6 py-3 rounded-full hover:bg-espresso transition-colors shadow-sm shrink-0">
                 Subscribe ↗
               </a>
             </div>
@@ -472,11 +523,14 @@
       }).join('');
     }
 
+    // ---------------------------------------------------------
+    // 4. SPECIAL COMBO OFFERS & CART SYNC
+    // ---------------------------------------------------------
     function renderCombos() {
       const grid = document.getElementById('combos-grid');
       grid.innerHTML = COMBO_OFFERS.map(combo => `
         <div class="bg-linen border-2 ${combo.highlight ? 'border-leaf/50' : 'border-cocoa/15'} rounded-[2rem] p-5 shadow-sm flex flex-col justify-between relative">
-          <div class="absolute -top-3 left-5 bg-promoRed text-linen text-[10px] font-bold uppercase tracking-wider px-3 py-0.5 rounded-full shadow-sm">
+          <div class="absolute -top-3 left-5 -rotate-2 bg-promoRed text-linen text-[10px] font-bold uppercase tracking-wider px-3 py-0.5 rounded-full shadow-sm">
             ${combo.tag} • Save ₹${combo.save}
           </div>
 
@@ -566,37 +620,9 @@
       }
     }
 
-    renderPlans();
-    renderCombos();
-    updateCartUI();
-    gsap.fromTo(".page-enter",
-      { y: 18, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.5, stagger: 0.08, ease: "power3.out", clearProps: "all" }
-    );
-
-        // All 10 Menu Items for the Custom Subscription Builder (synced with menu.html)
-    const CUSTOM_MENU_ITEMS = [
-      { id: 'basic-oats-bowl', name: 'Basic Oats Bowl', price: 80, kcal: 363, protein: 13 },
-      { id: 'classic-protein-bowl', name: 'Classic Protein Bowl', price: 100, kcal: 449, protein: 21 },
-      { id: 'whey-protein-oats-bowl', name: 'Whey Protein Oats Bowl', price: 150, kcal: 619, protein: 35 },
-      { id: 'banana-pb-sandwich', name: 'Banana PB Sandwich', price: 70, kcal: 398, protein: 11 },
-      { id: 'rice-cake-sandwich', name: 'Rice Cake Sandwich', price: 70, kcal: 224, protein: 9 },
-      { id: 'high-protein-smoothie', name: 'High Protein Smoothie', price: 150, kcal: 621, protein: 36 },
-      { id: 'chocolate-oats-smoothie', name: 'Chocolate Oats Smoothie', price: 120, kcal: 498, protein: 23 },
-      { id: 'oats-smoothie', name: 'Oats Smoothie', price: 110, kcal: 470, protein: 20 },
-      { id: 'creamy-whey-shake', name: 'Creamy Whey Shake', price: 110, kcal: 234.3, protein: 24.6 },
-      { id: 'hydro-whey-shake', name: 'Hydro Whey Shake', price: 90, kcal: 76, protein: 15.3 }
-    ];
-
-    const DURATION_DISCOUNTS = {
-      15: 9,   // 9% off for 15 days
-      30: 10,  // 10% off for 30 days
-      45: 11   // 11% off for 45 days
-    };
-
-    let customDuration = 30;
-    const customQty = {}; // { itemId: qty }
-
+    // ---------------------------------------------------------
+    // 5. CUSTOM SUBSCRIPTION BUILDER
+    // ---------------------------------------------------------
     function setCustomDuration(days) {
       customDuration = days;
       document.querySelectorAll('.cdur-btn').forEach(btn => {
@@ -719,10 +745,19 @@
       return true;
     }
 
-    // Initialize builder
+    // ---------------------------------------------------------
+    // 6. INITIALIZE PAGE
+    // ---------------------------------------------------------
+    renderPlans();
+    renderCombos();
     renderCustomItems();
     updateCustomSummary();
+    updateCartUI();
 
+    gsap.fromTo(".page-enter",
+      { y: 18, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.5, stagger: 0.08, ease: "power3.out", clearProps: "all" }
+    );
   </script>
 </body>
 </html>
