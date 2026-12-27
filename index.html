@@ -62,37 +62,29 @@
   </style>
 </head>
 <body class="font-sans linen-texture antialiased selection:bg-sage selection:text-espresso">
-  <!-- ========================================================= -->
-  <!-- ANIMATED CURTAIN PRELOADER                                -->
-  <!-- ========================================================= -->
-  <div id="preloader" class="fixed inset-0 z-[9999] bg-espresso text-linen flex flex-col items-center justify-center gap-6 px-6">
-    <!-- Logo + Soft Glow -->
-    <div class="flex flex-col items-center gap-3">
-      <img
-        src="assets/logo1.png"
-        alt="Nutrieat Logo"
-        class="w-20 h-20 sm:w-24 sm:h-24 object-contain"
-      />
-      <span class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-sage">
-        Nutrieat
-      </span>
-      <span class="font-script text-xl sm:text-2xl text-kraft">
-        Let us cook!
-      </span>
-    </div>
 
-    <!-- Smooth Loading Bar + Counter -->
-    <div class="w-56 sm:w-64 space-y-2">
-      <div class="h-1.5 w-full bg-linen/15 rounded-full overflow-hidden">
-        <div id="loader-bar" class="h-full w-0 bg-sage rounded-full"></div>
-      </div>
-      <div class="flex justify-between text-[11px] font-bold uppercase tracking-widest text-linen/60">
-        <span>Prepping Fresh</span>
-        <span id="loader-percent">0%</span>
-      </div>
-    </div>
+  <!-- ========================================================= -->
+  <!-- VIDEO INTRO PRELOADER (Plays once per browser session)    -->
+  <!-- ========================================================= -->
+  <div id="preloader" class="fixed inset-0 z-[9999] bg-linen flex items-center justify-center overflow-hidden">
+    <video
+      id="intro-video"
+      src="assets/brand_logo.mp4"
+      autoplay
+      muted
+      playsinline
+      preload="auto"
+      class="w-full h-full max-w-lg max-h-[80vh] object-contain px-6"
+    ></video>
+
+    <button
+      id="skip-intro"
+      type="button"
+      class="absolute bottom-8 right-6 sm:bottom-10 sm:right-10 bg-parchment/90 backdrop-blur-sm border border-cocoa/15 text-cocoa text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full hover:bg-sage transition-colors"
+    >
+      Skip Intro →
+    </button>
   </div>
-
 
   <!-- ========================================================= -->
   <!-- SHARED PILL NAVBAR                                        -->
@@ -452,12 +444,14 @@
   <!-- ========================================================= -->
   <script>
     gsap.registerPlugin(ScrollTrigger);
-       // ---------------------------------------------------------
-    // 1. Animated Curtain Preloader (~1.2 seconds)
+
+    // ---------------------------------------------------------
+    // 1. Video Intro Preloader Logic
     // ---------------------------------------------------------
     const preloader = document.getElementById('preloader');
-    const loaderBar = document.getElementById('loader-bar');
-    const loaderPercent = document.getElementById('loader-percent');
+    const introVideo = document.getElementById('intro-video');
+    const skipBtn = document.getElementById('skip-intro');
+    let introDismissed = false;
 
     function runHeroAnimation() {
       gsap.timeline()
@@ -469,26 +463,34 @@
         .from(".hero-card", { scale: 0.92, opacity: 0, rotation: 5, duration: 0.7, ease: "back.out(1.4)" }, "-=0.5");
     }
 
-    const counter = { val: 0 };
-    gsap.timeline()
-      .to(loaderBar, { width: "100%", duration: 1.0, ease: "power2.inOut" }, 0)
-      .to(counter, {
-        val: 100,
-        duration: 1.0,
-        ease: "power2.inOut",
-        onUpdate: () => {
-          loaderPercent.textContent = `${Math.round(counter.val)}%`;
-        }
-      }, 0)
-      .to(preloader, {
+    function revealSite() {
+      if (introDismissed) return;
+      introDismissed = true;
+      sessionStorage.setItem('nutrieat_intro_seen', 'true');
+
+      gsap.to(preloader, {
         yPercent: -100,
-        duration: 0.65,
+        duration: 0.75,
         ease: "power4.inOut",
         onComplete: () => {
           preloader.style.display = "none";
+          introVideo.pause();
         }
-      })
-      .add(runHeroAnimation, "-=0.35");
+      });
+      runHeroAnimation();
+    }
+
+    // Skip video automatically if already seen in this tab session
+    if (sessionStorage.getItem('nutrieat_intro_seen') === 'true') {
+      preloader.style.display = "none";
+      introVideo.pause();
+      runHeroAnimation();
+    } else {
+      introVideo.addEventListener('ended', revealSite);
+      skipBtn.addEventListener('click', revealSite);
+      introVideo.addEventListener('error', () => setTimeout(revealSite, 400));
+      setTimeout(revealSite, 8500);
+    }
 
     // ---------------------------------------------------------
     // 2. Ambient & Scroll Animations
